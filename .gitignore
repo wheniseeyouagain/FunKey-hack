@@ -5,4 +5,6 @@ br.log
 /docker/*
 .github/*
 FunKey/output/
+Recovery/output/
+SDK/output/
 download/

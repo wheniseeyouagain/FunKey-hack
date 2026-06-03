@@ -4,3 +4,5 @@ br.log
 .vscode/*
 /docker/*
 .github/*
+FunKey/output/
+download/

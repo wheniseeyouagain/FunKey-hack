@@ -20,19 +20,6 @@
         <onMenuEnter  menuIndex="1"><set duration="0.20"><animate type="alpha" to="0"/></set></onMenuExit>
     </image>
 
-
-
-   <!-- <image src="images/test.png" x="center" y="center" yOrigin="center" xOrigin="center" height="stretch" width="stretch" layer="1" alpha="0.5"/> -->
-
-
-
-
-
-
-
-
-
-    <!-----------------MAIN MENU Section----------------->
     <!--Main Menu index 0-->
     <!-- This is the main menu. It is set to show game logo images instead of text -->
 
@@ -126,32 +113,6 @@
     </battery>
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <!-----------------SUB  MENU    0.24 ----------------->
     <!--Sub Menu  index 1-->
     <menu type="custom" imageType="artwork_front" orientation="vertical" scrollTime=".21" scrollAcceleration=".02" x="left" xOrigin="left" width="60" height="stretch" y="24" yOrigin="top" layer="13" >
         <itemDefaults alpha="1" x="0" xOrigin="left" xOffset="0" y="54" yOrigin="center" layer="12" 

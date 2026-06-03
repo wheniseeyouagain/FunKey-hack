@@ -6,4 +6,6 @@ cd "$(dirname "$1")"
 opkrun "$1"&
 pid record $!
 wait $!
+rc=$?
 pid erase
+exit $rc

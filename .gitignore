@@ -1,6 +1,6 @@
-/download/
-*/output/*
-*~
 br.log
-/images/
+/images/*
 *.so
+.vscode/*
+/docker/*
+.github/*

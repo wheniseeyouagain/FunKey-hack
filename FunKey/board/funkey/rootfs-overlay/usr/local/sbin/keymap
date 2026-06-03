@@ -21,6 +21,10 @@ log() {
 }
 
 write_fifo() {
+	if ! pidof fkgpiod >/dev/null 2>&1; then
+		log "skip FIFO write (fkgpiod not running): ${1}"
+		return 1
+	fi
     echo "${1}" >"${FIFO}" 2>/dev/null
 }
 

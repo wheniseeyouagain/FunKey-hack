@@ -2,7 +2,9 @@
 
 # Launch the process in background, record the PID into a file, wait
 # for the process to terminate and erase the recorded PID
-picoarch /usr/games/fceumm_libretro.so "$1"&
+/usr/local/games/picoarch /usr/games/fceumm_libretro.so "$1"&
 pid record $!
 wait $!
+rc=$?
 pid erase
+exit $rc

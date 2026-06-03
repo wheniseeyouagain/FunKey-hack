@@ -1,0 +1,35 @@
+#!/bin/sh
+
+
+# Keep SDL on framebuffer path for emulator launches.
+export SDL_VIDEODRIVER=fbcon
+export SDL_FBDEV=/dev/fb0
+export SDL_NOMOUSE=1
+
+# RetroFE launchers pass a core path as first arg. Resolve it from common core dirs
+# to avoid hardcoding /usr/games and crashing when files are relocated.
+if [ $# -ge 1 ]; then
+    req_core="$1"
+    case "${req_core}" in
+        *_libretro.so)
+            core_base="$(basename "${req_core}")"
+            resolved_core=""
+
+            for d in /mnt/Libretro/cores /usr/games; do
+                if [ -f "${d}/${core_base}" ]; then
+                    resolved_core="${d}/${core_base}"
+                    break
+                fi
+            done
+
+            if [ -z "${resolved_core}" ]; then
+                exit 127
+            fi
+
+            shift
+            set -- "${resolved_core}" "$@"
+            ;;
+    esac
+fi
+
+exec /usr/games/picoarch "$@"

@@ -27,7 +27,7 @@ fi
 usage() {
     >&2 echo "Usage: ${SELF} init"
     >&2 echo "       ${SELF} get"
-    >&2 echo "       ${SELF} set gmenu2x|retrofe|none"
+    >&2 echo "       ${SELF} set retrofe|none"
     exit 1
 }
 
@@ -85,7 +85,7 @@ init_frontend() {
 		    # Launch selected frontend
 	    	local frontend="$(get_frontend)"
 		    case "${frontend}" in
-			gmenu2x|retrofe)
+			retrofe)
 			    "${frontend}"&
 			    ;;
 

@@ -1,10 +1,6 @@
 <layout width="240" height="240" font="Gilroy-Bold.ttf" loadFontSize="14" fontColor="ffffff">
 
 
-    <!-- ------------------------------------------------ -->
-    <!-- ---------------Generic components--------------- -->
-    <!-- ------------------------------------------------ -->
-
     <!-- Sounds -->
     <sound type="load"      src="sounds/load.wav"/>
     <sound type="unload"    src="sounds/unload.wav"/>
@@ -15,11 +11,6 @@
     <image src="images/games_background.png" x="center" y="center" yOrigin="center" xOrigin="center" height="stretch" width="stretch" layer="0" alpha="1">
         <onExit>                   <set duration=".3"><animate type="alpha" to="0"/></set></onExit>
     </image>
-
-
-    <!-- ----------------------------------------------- -->
-    <!-- ---------------Main menu section--------------- -->
-    <!-- ----------------------------------------------- -->
 
 
     <!--Main Menu - Index 0-->
@@ -100,10 +91,6 @@
     </menu>
 
 
-
-     <!-- ---------------------------------------------- -->
-    <!-- ---------------Sub menu section--------------- -->
-    <!-- ---------------------------------------------- -->
 
     <!--Sub Menu - Index 1-->
     <!-- This is the menu displayed when entering a collection. This time the items are the games themselves. In this case since the menu is of type "custom" we will display the artwork of the games and not their title. -->

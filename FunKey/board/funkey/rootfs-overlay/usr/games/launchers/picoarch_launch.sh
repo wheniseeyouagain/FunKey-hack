@@ -2,7 +2,9 @@
 
 # Launch the process in background, record the PID into a file, wait
 # for the process to terminate and erase the recorded PID
-picoarch "$1"&
+/usr/local/games/picoarch "$1"&
 pid record $!
 wait $!
+rc=$?
 pid erase
+exit $rc

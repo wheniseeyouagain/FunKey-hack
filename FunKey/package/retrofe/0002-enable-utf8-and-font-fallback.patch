@@ -1,0 +1,696 @@
+diff --git a/RetroFE/Source/Utility/Utils.h b/RetroFE/Source/Utility/Utils.h
+index e9b7c51..0000000 100755
+--- a/RetroFE/Source/Utility/Utils.h
++++ b/RetroFE/Source/Utility/Utils.h
+@@
+     static std::string toLower(std::string str);
+     static std::string uppercaseFirst(std::string str);
++    static std::vector<unsigned int> utf8ToCodepoints(const std::string &text);
++    static std::string utf8FirstChar(const std::string &text);
++    static std::string utf8UpperAscii(std::string str);
++    static std::string utf8LowerAscii(std::string str);
+     static std::string filterComments(std::string line);
+     static std::string trimEnds(std::string str);
+@@
+     static std::string combinePath(std::string path1, std::string path2, std::string path3, std::string path4, std::string path5);
+   
+     static bool IsPathExist(const std::string &s);
+diff --git a/RetroFE/Source/Utility/Utils.cpp b/RetroFE/Source/Utility/Utils.cpp
+index 7f7c678..0000000 100755
+--- a/RetroFE/Source/Utility/Utils.cpp
++++ b/RetroFE/Source/Utility/Utils.cpp
+@@
+ #include "Utils.h"
+ #include "../Database/Configuration.h"
+ #include "Log.h"
++#include <cctype>
+ #include <algorithm>
+ #include <sstream>
+ #include <fstream>
+ #include <cstdlib>
+@@
+ int Utils::getVTid(){
+@@
+ }
++
++static size_t getUtf8CharSize(unsigned char c)
++{
++    if (c < 0x80)
++        return 1;
++    if ((c & 0xE0) == 0xC0)
++        return 2;
++    if ((c & 0xF0) == 0xE0)
++        return 3;
++    if ((c & 0xF8) == 0xF0)
++        return 4;
++    return 1;
++}
++
++std::vector<unsigned int> Utils::utf8ToCodepoints(const std::string &text)
++{
++    std::vector<unsigned int> codepoints;
++    for (size_t i = 0; i < text.size(); )
++    {
++        unsigned char c = static_cast<unsigned char>(text[i]);
++        unsigned int codepoint = 0;
++        size_t length = getUtf8CharSize(c);
++
++        if (length == 1)
++        {
++            codepoint = c;
++        }
++        else if (i + length <= text.size())
++        {
++            if (length == 2)
++            {
++                codepoint = c & 0x1F;
++            }
++            else if (length == 3)
++            {
++                codepoint = c & 0x0F;
++            }
++            else if (length == 4)
++            {
++                codepoint = c & 0x07;
++            }
++
++            bool valid = true;
++            for (size_t j = 1; j < length; ++j)
++            {
++                unsigned char next = static_cast<unsigned char>(text[i + j]);
++                if ((next & 0xC0) != 0x80)
++                {
++                    valid = false;
++                    break;
++                }
++                codepoint = (codepoint << 6) | (next & 0x3F);
++            }
++
++            if (!valid)
++            {
++                length = 1;
++                codepoint = c;
++            }
++        }
++        else
++        {
++            length = 1;
++            codepoint = c;
++        }
++
++        codepoints.push_back(codepoint);
++        i += length;
++    }
++
++    return codepoints;
++}
++
++std::string Utils::utf8FirstChar(const std::string &text)
++{
++    if (text.empty())
++        return std::string();
++
++    unsigned char c = static_cast<unsigned char>(text[0]);
++    size_t length = getUtf8CharSize(c);
++    if (length > text.size())
++        length = 1;
++    return text.substr(0, length);
++}
++
++std::string Utils::utf8UpperAscii(std::string str)
++{
++    for (size_t i = 0; i < str.size(); ++i)
++    {
++        unsigned char c = static_cast<unsigned char>(str[i]);
++        if (c < 0x80)
++            str[i] = static_cast<char>(std::toupper(c));
++    }
++    return str;
++}
++
++std::string Utils::utf8LowerAscii(std::string str)
++{
++    for (size_t i = 0; i < str.size(); ++i)
++    {
++        unsigned char c = static_cast<unsigned char>(str[i]);
++        if (c < 0x80)
++            str[i] = static_cast<char>(std::tolower(c));
++    }
++    return str;
++}
+diff --git a/RetroFE/Source/Graphics/Font.h b/RetroFE/Source/Graphics/Font.h
+index b1b6f34..0000000 100755
+--- a/RetroFE/Source/Graphics/Font.h
++++ b/RetroFE/Source/Graphics/Font.h
+@@
+ #include <SDL/SDL.h>
++#include <SDL/SDL_ttf.h>
+ #include <map>
+ #include <string>
+@@
+ private:
+@@
+     SDL_Surface *texture;
+     int height;
+     int ascent;
++    TTF_Font *font_;
++    TTF_Font *fallbackFont_;
++    int atlasWidth_;
++    int atlasHeight_;
++    int atlasX_;
++    int atlasY_;
++    int atlasRowHeight_;
+     std::map<unsigned int, GlyphInfoBuild *> atlas;
+     std::string fontPath_;
+     int fontSize_;
+     SDL_Color color_;
++    bool loadGlyph(unsigned int charCode);
++    bool growTexture(int minHeight);
+ };
+diff --git a/RetroFE/Source/Graphics/Font.cpp b/RetroFE/Source/Graphics/Font.cpp
+index 34e440d..0000000 100755
+--- a/RetroFE/Source/Graphics/Font.cpp
++++ b/RetroFE/Source/Graphics/Font.cpp
+@@
+ #include "Font.h"
+ #include "../Utility/Log.h"
+ #include <SDL/SDL.h>
+ #include <SDL/SDL_ttf.h>
+ #include <cstdio>
+ #include <cstring>
++#include <algorithm>
+@@
+ Font::Font(std::string fontPath, int fontSize, SDL_Color color)
+     : texture(NULL)
+     , fontPath_(fontPath)
+     , fontSize_(fontSize)
+     , color_(color)
++    , font_(NULL)
++    , fallbackFont_(NULL)
++    , atlasWidth_(0)
++    , atlasHeight_(0)
++    , atlasX_(0)
++    , atlasY_(0)
++    , atlasRowHeight_(0)
+ {
+ }
+@@
+ bool Font::getRect(unsigned int charCode, GlyphInfo &glyph)
+ {
+     std::map<unsigned int, GlyphInfoBuild *>::iterator it = atlas.find(charCode);
+ 
+     if(it != atlas.end())
+     {
+         GlyphInfoBuild *info = it->second;
+ 
+         glyph = info->glyph;
+ 
+         return true;
+     }
++
++    if (loadGlyph(charCode))
++    {
++        it = atlas.find(charCode);
++        if (it != atlas.end())
++        {
++            glyph = it->second->glyph;
++            return true;
++        }
++    }
+ 
+     return false;
+ }
+@@
+ bool Font::initialize()
+ {
+-    TTF_Font *font = TTF_OpenFont(fontPath_.c_str(), fontSize_);
+-
+-    if (!font)
+-    {
+-        std::stringstream ss;
+-        ss << "Could not open font: " << TTF_GetError();
+-        Logger::write(Logger::ZONE_ERROR, "FontCache", ss.str());
+-        return false;
+-    }
++    font_ = TTF_OpenFont(fontPath_.c_str(), fontSize_);
++
++    if (!font_)
++    {
++        std::stringstream ss;
++        ss << "Could not open font '" << fontPath_ << "': " << TTF_GetError();
++        Logger::write(Logger::ZONE_WARNING, "FontCache", ss.str());
++    }
++
++    if (fontPath_ != "/usr/share/fonts/droid/DroidSansFallbackFull.ttf" &&
++        fontPath_ != "/usr/share/fonts/droid/DroidSansFallback.ttf")
++    {
++        fallbackFont_ = TTF_OpenFont("/usr/share/fonts/droid/DroidSansFallbackFull.ttf", fontSize_);
++        if (!fallbackFont_)
++        {
++            fallbackFont_ = TTF_OpenFont("/usr/share/fonts/droid/DroidSansFallback.ttf", fontSize_);
++        }
++        if (!fallbackFont_)
++        {
++            std::stringstream ss;
++            ss << "Could not open fallback font: " << TTF_GetError();
++            Logger::write(Logger::ZONE_WARNING, "FontCache", ss.str());
++        }
++    }
++
++    if (!font_)
++    {
++        if (fallbackFont_)
++        {
++            font_ = fallbackFont_;
++        }
++        else
++        {
++            std::stringstream ss;
++            ss << "Could not open font: " << TTF_GetError();
++            Logger::write(Logger::ZONE_ERROR, "FontCache", ss.str());
++            return false;
++        }
++    }
+ 
+     int x = 0;
+     int y = 0;
+     int atlasHeight = 0;
+     int atlasWidth = 0;
++    atlasWidth_ = 1024;
++    atlasHeight_ = 1024;
++    atlasX_ = 0;
++    atlasY_ = 0;
++    atlasRowHeight_ = 0;
+     height = TTF_FontHeight(font);
+     ascent = TTF_FontAscent(font);
+@@
+-    for(unsigned short int i = 32; i < 128; ++i)
++    for(unsigned short int i = 32; i < 128; ++i)
+     {
+-        GlyphInfoBuild *info = new GlyphInfoBuild;
+-        memset(info, 0, sizeof(GlyphInfoBuild));
+-
+-        //color_.a = 255;
+-        info->surface = TTF_RenderGlyph_Blended(font, i, color_);
+-        TTF_GlyphMetrics(font, i,
+-                &info->glyph.minX, &info->glyph.maxX,
+-                &info->glyph.minY, &info->glyph.maxY,
+-                &info->glyph.advance);
+-
+-        if(x + info->surface->w >= 1024)
+-        {
+-            atlasHeight += y;
+-            atlasWidth = (atlasWidth >= x) ? atlasWidth : x;
+-            x = 0;
+-            y = 0;
+-        }
+-
+-        info->glyph.rect.w = info->surface->w;
+-        info->glyph.rect.h = info->surface->h;
+-        info->glyph.rect.x = x;
+-        info->glyph.rect.y = atlasHeight;
+-        atlas[i] = info;
+-
+-        x += info->glyph.rect.w;
+-        y = (y > info->glyph.rect.h) ? info->glyph.rect.h : y;
++        loadGlyph(i);
+ 
+-        /*std::stringstream ss;
+-        ss << " tw:" << atlasWidth << " th:" << atlasHeight << " x:" << x << " y:" << y << " w:" << info->glyph.rect.w << " h:" << info->glyph.rect.h;
+-        Logger::write(Logger::ZONE_INFO, "FontCache", ss.str());*/
+ 
+     }
+-
+-    atlasWidth = (atlasWidth >= x) ? atlasWidth : x;
+-    atlasHeight += y;
++    atlasWidth = atlasWidth_;
++    atlasHeight = atlasHeight_;
+@@
+-    texture = SDL_CreateRGBSurface(0, atlasWidth, atlasHeight, 32, rmask, gmask, bmask, amask);
++    texture = SDL_CreateRGBSurface(0, atlasWidth_, atlasHeight_, 32, rmask, gmask, bmask, amask);
+     SDL_FillRect(texture, NULL, SDL_MapRGBA(texture->format, 0, 0, 0, 0));
+@@
+-    std::map<unsigned int, GlyphInfoBuild *>::iterator it;
+-    for(it = atlas.begin(); it != atlas.end(); it++)
++    std::map<unsigned int, GlyphInfoBuild *>::iterator it;
++    for(it = atlas.begin(); it != atlas.end(); it++)
+     {
+         GlyphInfoBuild *info = it->second;
+         //SDL_BlitSurface(info->surface, NULL, atlasSurface, &info->glyph.rect);
+         SDL_SetAlpha( info->surface, 0, SDL_ALPHA_OPAQUE );
+         SDL_BlitSurface(info->surface, NULL, texture, &info->glyph.rect);
+         SDL_FreeSurface(info->surface);
+         info->surface = NULL;
+     }
+@@
+     return true;
+ }
++
++bool Font::growTexture(int minHeight)
++{
++    if (minHeight <= atlasHeight_)
++        return true;
++
++    int newHeight = atlasHeight_;
++    while(newHeight < minHeight)
++        newHeight *= 2;
++
++    unsigned int rmask;
++    unsigned int gmask;
++    unsigned int bmask;
++    unsigned int amask;
++#if SDL_BYTEORDER == SDL_BIG_ENDIAN
++    rmask = 0xff000000;
++    gmask = 0x00ff0000;
++    bmask = 0x0000ff00;
++    amask = 0x000000ff;
++#else
++    rmask = 0x000000ff;
++    gmask = 0x0000ff00;
++    bmask = 0x00ff0000;
++    amask = 0xff000000;
++#endif
++
++    SDL_Surface *newTexture = SDL_CreateRGBSurface(0, atlasWidth_, newHeight, 32, rmask, gmask, bmask, amask);
++    if (!newTexture)
++        return false;
++    SDL_FillRect(newTexture, NULL, SDL_MapRGBA(newTexture->format, 0, 0, 0, 0));
++    SDL_BlitSurface(texture, NULL, newTexture, NULL);
++    SDL_FreeSurface(texture);
++    texture = newTexture;
++    atlasHeight_ = newHeight;
++    return true;
++}
++
++bool Font::loadGlyph(unsigned int charCode)
++{
++    if (atlas.find(charCode) != atlas.end())
++        return true;
++
++    TTF_Font *glyphFont = font_;
++    SDL_Surface *surface = NULL;
++
++    // For non-ASCII characters, try the fallback font first.
++    // SDL_ttf 2.0.11 renders a box (tofu) for missing glyphs instead of
++    // returning NULL, so we cannot rely on !surface to detect missing glyphs.
++    if (charCode > 127 && fallbackFont_)
++    {
++        surface = TTF_RenderGlyph_Blended(fallbackFont_, charCode, color_);
++        if (surface)
++            glyphFont = fallbackFont_;
++    }
++
++    if (!surface)
++    {
++        surface = TTF_RenderGlyph_Blended(glyphFont, charCode, color_);
++    }
++
++    // If the first choice failed, try the other font
++    if (!surface && fallbackFont_ && fallbackFont_ != glyphFont)
++    {
++        glyphFont = fallbackFont_;
++        surface = TTF_RenderGlyph_Blended(glyphFont, charCode, color_);
++    }
++    if (!surface)
++        return false;
++
++    GlyphInfoBuild *info = new GlyphInfoBuild;
++    memset(info, 0, sizeof(GlyphInfoBuild));
++
++    if (TTF_GlyphMetrics(glyphFont, charCode,
++            &info->glyph.minX, &info->glyph.maxX,
++            &info->glyph.minY, &info->glyph.maxY,
++            &info->glyph.advance) == -1)
++    {
++        SDL_FreeSurface(surface);
++        delete info;
++        return false;
++    }
++
++    if (atlasX_ + surface->w >= atlasWidth_)
++    {
++        atlasY_ += atlasRowHeight_;
++        atlasX_ = 0;
++        atlasRowHeight_ = 0;
++    }
++    if (atlasY_ + surface->h > atlasHeight_)
++    {
++        if (!growTexture(atlasY_ + surface->h))
++        {
++            SDL_FreeSurface(surface);
++            delete info;
++            return false;
++        }
++    }
++
++    info->glyph.rect.w = surface->w;
++    info->glyph.rect.h = surface->h;
++    info->glyph.rect.x = atlasX_;
++    info->glyph.rect.y = atlasY_;
++    atlas[charCode] = info;
++
++    SDL_SetAlpha(surface, 0, SDL_ALPHA_OPAQUE);
++    SDL_BlitSurface(surface, NULL, texture, &info->glyph.rect);
++    SDL_FreeSurface(surface);
++    info->surface = NULL;
++
++    atlasX_ += info->glyph.rect.w;
++    if (surface->h > atlasRowHeight_)
++        atlasRowHeight_ = surface->h;
++    return true;
++}
+@@
+ void Font::deInitialize()
+ {
+     if(texture)
+     {
+         SDL_LockMutex(SDL::getMutex());
+         //SDL_DestroyTexture(texture);
+         SDL_FreeSurface(texture);
+         texture = NULL;
+         SDL_UnlockMutex(SDL::getMutex());
+     }
++
++    if (fallbackFont_ && fallbackFont_ != font_)
++    {
++        TTF_CloseFont(fallbackFont_);
++        fallbackFont_ = NULL;
++    }
++    if (font_)
++    {
++        TTF_CloseFont(font_);
++        font_ = NULL;
++    }
+ 
+     std::map<unsigned int, GlyphInfoBuild *>::iterator atlasIt = atlas.begin();
+     while(atlasIt != atlas.end())
+     {
+         delete atlasIt->second;
+         atlas.erase(atlasIt);
+         atlasIt = atlas.begin();
+     }
+ 
+ }
+diff --git a/RetroFE/Source/Graphics/Component/Text.cpp b/RetroFE/Source/Graphics/Component/Text.cpp
+index 47e34a2..0000000 100755
+--- a/RetroFE/Source/Graphics/Component/Text.cpp
++++ b/RetroFE/Source/Graphics/Component/Text.cpp
+@@
+ #include "Text.h"
+ #include "../../Utility/Log.h"
+ #include "../../SDL.h"
++#include "../../Utility/Utils.h"
+ #include "../Font.h"
++#include <vector>
+ #include <sstream>
+@@
+     float scale = 1.0f;
+ 
++    std::vector<unsigned int> codePoints = Utils::utf8ToCodepoints(textData_);
++
+     unsigned int textIndexMax = 0;
+@@
+-    for ( unsigned int i = 0; i < textData_.size( ); ++i )
++    for ( unsigned int i = 0; i < codePoints.size( ); ++i )
+     {
+         Font::GlyphInfo glyph;
+-        if ( font->getRect( textData_[i], glyph ) )
++        if ( font->getRect( codePoints[i], glyph ) )
+         {
+             SDL_Rect charRect = glyph.rect;
+@@
+-            textIndexMax = i;
++            textIndexMax = i;
+             imageWidth  += charRect.w;
+@@
+-    for ( unsigned int i = 0; i <= textIndexMax; ++i )
++    for ( unsigned int i = 0; i <= textIndexMax; ++i )
+     {
+         Font::GlyphInfo glyph;
+ 
+         //if ( font->getRect(textData_[i], glyph) && glyph.rect.h > 0 ) 	// Not working in SDL1.2 because glyph.rect.h = 0 for spaces
+-        if ( font->getRect(textData_[i], glyph))
++        if ( font->getRect(codePoints[i], glyph))
+         {
+             SDL_Rect charRect = glyph.rect;
+             float h = static_cast<float>( charRect.h * scale );
+             float w = static_cast<float>( (charRect.w?charRect.w:glyph.advance) * scale );
+diff --git a/RetroFE/Source/Graphics/Component/ReloadableText.cpp b/RetroFE/Source/Graphics/Component/ReloadableText.cpp
+index 2d1ba6f..0000000 100755
+--- a/RetroFE/Source/Graphics/Component/ReloadableText.cpp
++++ b/RetroFE/Source/Graphics/Component/ReloadableText.cpp
+@@
+ #include "ReloadableText.h"
+ #include "../ViewInfo.h"
+ #include "../../Database/Configuration.h"
+ #include "../../Utility/Log.h"
+ #include "../../SDL.h"
++#include "../../Utility/Utils.h"
+ #include <fstream>
+ #include <vector>
+ #include <iostream>
+@@
+         if (text != "")
+         {
+             if (textFormat_ == "uppercase")
+             {
+-                std::transform(text.begin(), text.end(), text.begin(), ::toupper);
++                text = Utils::utf8UpperAscii(text);
+             }
+             if (textFormat_ == "lowercase")
+             {
+-                std::transform(text.begin(), text.end(), text.begin(), ::tolower);
++                text = Utils::utf8LowerAscii(text);
+             }
+             ss << text;
+         }
+diff --git a/RetroFE/Source/Graphics/Component/ReloadableScrollingText.cpp b/RetroFE/Source/Graphics/Component/ReloadableScrollingText.cpp
+index 4bb5c79..0000000 100755
+--- a/RetroFE/Source/Graphics/Component/ReloadableScrollingText.cpp
++++ b/RetroFE/Source/Graphics/Component/ReloadableScrollingText.cpp
+@@
+         else if (type_ == "firstLetter")
+         {
+-          text = selectedItem->fullTitle.at(0);
++          text = Utils::utf8FirstChar(selectedItem->fullTitle);
+         }
+@@
+         if (text != "")
+         {
+             if (textFormat_ == "uppercase")
+             {
+-                std::transform(text.begin(), text.end(), text.begin(), ::toupper);
++                text = Utils::utf8UpperAscii(text);
+             }
+             if (textFormat_ == "lowercase")
+             {
+-                std::transform(text.begin(), text.end(), text.begin(), ::tolower);
++                text = Utils::utf8LowerAscii(text);
+             }
+             ss << text;
+         }
+@@
+-    for (unsigned int l = 0; l < text_.size( ); ++l)
++    for (unsigned int l = 0; l < text_.size( ); ++l)
+     {
+         curLineWidth = 0;
++
++        std::vector<unsigned int> codePoints = Utils::utf8ToCodepoints(text_[l]);
+ 
+-        for (unsigned int i = 0; i < text_[l].size( ); ++i)
++        for (unsigned int i = 0; i < codePoints.size( ); ++i)
+         {
+             Font::GlyphInfo glyph;
+-            if (font->getRect( text_[l][i], glyph ))
++            if (font->getRect( codePoints[i], glyph ))
+             {
+               if ( glyph.minX < 0 )
+               {
+                   curLineWidth += glyph.minX;
+               }
+@@
+-        for (unsigned int i = 0; i < text_[0].size( ); ++i )
++        std::vector<unsigned int> linePoints = Utils::utf8ToCodepoints(text_[0]);
++        for (unsigned int i = 0; i < linePoints.size( ); ++i )
+         {
+             Font::GlyphInfo glyph;
+-        if ( font->getRect( text_[0][i], glyph )
++        if ( font->getRect( linePoints[i], glyph )
+          )
+             {
+                 if ( glyph.minX < 0 )
+                 {
+                     imageWidth += glyph.minX;
+                 }
+@@
+-            for (unsigned int i = 0; i < text_[l].size( ); ++i)
++            std::vector<unsigned int> linePoints = Utils::utf8ToCodepoints(text_[l]);
++            for (unsigned int i = 0; i < linePoints.size( ); ++i)
+             {
+@@
+-                    if (font->getRect( text_[l][i], glyph))
++                    if (font->getRect( linePoints[i], glyph))
+                     {
+                         SDL_Rect charRect = glyph.rect;
+@@
+-        for (unsigned int l = 0; l < text_.size( ); ++l)
++        for (unsigned int l = 0; l < text_.size( ); ++l)
+         {
+             curLineWidth = 0;
++
++            std::vector<unsigned int> codePoints = Utils::utf8ToCodepoints(text_[l]);
+ 
+-            for (unsigned int i = 0; i < text_[l].size( ); ++i)
++            for (unsigned int i = 0; i < codePoints.size( ); ++i)
+             {
+                 Font::GlyphInfo glyph;
+-                if (font->getRect( text_[l][i], glyph ))
++                if (font->getRect( codePoints[i], glyph ))
+                 {
+                     if ( glyph.minX < 0 )
+                     {
+                         curLineWidth += glyph.minX;
+                     }
+@@
+-                    for (unsigned int i = 0; i < word.size( ); ++i)
++                    std::vector<unsigned int> wordPoints = Utils::utf8ToCodepoints(word);
++                    for (unsigned int i = 0; i < wordPoints.size( ); ++i)
+                     {
+                         Font::GlyphInfo glyph;
+-                        if (font->getRect( word[i], glyph) )
++                        if (font->getRect( wordPoints[i], glyph) )
+                         {
+                             wordWidth += static_cast<int>( glyph.advance * scale * scaleX_ );
+                         }
+                     }
+@@
+-                    for (unsigned int i = 0; i < word.size( ); ++i)
++                    std::vector<unsigned int> wordPoints = Utils::utf8ToCodepoints(word);
++                    for (unsigned int i = 0; i < wordPoints.size( ); ++i)
+                     {
+                         Font::GlyphInfo glyph;
+ 
+-                        if (font->getRect( word[i], glyph))
++                        if (font->getRect( wordPoints[i], glyph))
+                         {
+                             SDL_Rect charRect = glyph.rect;
+                             rect.h   = static_cast<int>( charRect.h * scale * scaleY_ );
+                             rect.w   = static_cast<int>( charRect.w * scale * scaleX_ );
+@@
+-                        rect.x += static_cast<int>( glyph.advance * scale * scaleX_ );
++                        rect.x += static_cast<int>( glyph.advance * scale * scaleX_ );
+                     }
+@@
+-                    if (font->getRect( ' ', glyph) && glyph.rect.h > 0)
++                    if (font->getRect( ' ', glyph) && glyph.rect.h > 0)
+                     {
+                         rect.h   = static_cast<int>( glyph.rect.h * scale * scaleY_ );
+@@
+                 rect.x += static_cast<int>( spaceWidth );
+             }
+@@
+                 if ( rect.y >= (static_cast<int>( yOrigin ) + imageMaxHeight))
+                 {
+                     break;
+                 }
+*** End of patch

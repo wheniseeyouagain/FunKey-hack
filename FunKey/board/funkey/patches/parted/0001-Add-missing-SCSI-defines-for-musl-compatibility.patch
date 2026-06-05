@@ -1,0 +1,25 @@
+--- a/libparted/arch/linux.c
++++ b/libparted/arch/linux.c
+@@ -39,7 +39,6 @@
+ #include <sys/stat.h>
+ #include <sys/types.h>
+ #include <sys/utsname.h>        /* for uname() */
+-#include <scsi/scsi.h>
+ #include <assert.h>
+ #include <sys/sysmacros.h>
+ #ifdef ENABLE_DEVICE_MAPPER
+@@ -79,6 +78,14 @@
+ #define SCSI_IOCTL_SEND_COMMAND 1
+ #endif
+ 
++#ifndef SCSI_IOCTL_GET_IDLUN
++#define SCSI_IOCTL_GET_IDLUN 0x5382
++#endif
++
++#ifndef INQUIRY
++#define INQUIRY 0x12
++#endif
++
+ /* from <linux/hdreg.h> */
+ #define HDIO_GETGEO             0x0301  /* get device geometry */
+ #define HDIO_GET_IDENTITY       0x030d  /* get IDE identification info */

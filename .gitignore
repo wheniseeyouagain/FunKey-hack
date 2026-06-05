@@ -4,7 +4,10 @@ br.log
 .vscode/*
 /docker/*
 .github/*
-FunKey/output/
+FunKey/output/**
+!FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/
+!FunKey/output/build/picoarch-HEAD/
+!FunKey/output/build/linux-custom/arch/arm/boot/dts/sun8i-v3s-funkey.dts
 Recovery/
 SDK/
 download/

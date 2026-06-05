@@ -1,0 +1,3 @@
+*.o
+*.so
+.vscode/pro-deployer.json

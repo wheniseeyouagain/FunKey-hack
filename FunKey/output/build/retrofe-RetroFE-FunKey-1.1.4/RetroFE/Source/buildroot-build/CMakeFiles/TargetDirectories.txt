@@ -1,0 +1,3 @@
+/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/edit_cache.dir
+/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/rebuild_cache.dir
+/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/retrofe.dir

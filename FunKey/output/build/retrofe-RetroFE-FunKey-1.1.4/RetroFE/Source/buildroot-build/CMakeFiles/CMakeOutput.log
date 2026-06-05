@@ -1,0 +1,483 @@
+The target system is: Buildroot - 1 - armv7l
+The host system is: Linux - 5.15.0-139-generic - x86_64
+Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+Compiler: /home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-gcc 
+Build flags: -D_LARGEFILE_SOURCE;-D_LARGEFILE64_SOURCE;-D_FILE_OFFSET_BITS=64;-Ofast;-O3
+Id flags:  
+
+The output was:
+0
+
+
+Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
+
+The C compiler identification is GNU, found in "/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/3.15.5/CompilerIdC/a.out"
+
+Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+Compiler: /home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-g++ 
+Build flags: -D_LARGEFILE_SOURCE;-D_LARGEFILE64_SOURCE;-D_FILE_OFFSET_BITS=64;-Ofast;-O3
+Id flags:  
+
+The output was:
+0
+
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+
+The CXX compiler identification is GNU, found in "/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/3.15.5/CompilerIdCXX/a.out"
+
+Determining if the C compiler works passed with the following output:
+Change Dir: /home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/make cmTC_e9adc/fast && make[3]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+/usr/bin/make -f CMakeFiles/cmTC_e9adc.dir/build.make CMakeFiles/cmTC_e9adc.dir/build
+make[4]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_e9adc.dir/testCCompiler.c.o
+/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-gcc --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot   -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3   -DNDEBUG   -o CMakeFiles/cmTC_e9adc.dir/testCCompiler.c.o   -c /home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp/testCCompiler.c
+Linking C executable cmTC_e9adc
+/home/bardo/FunKey-OS/FunKey/output/host/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e9adc.dir/link.txt --verbose=1
+/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-gcc --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3   -DNDEBUG    CMakeFiles/cmTC_e9adc.dir/testCCompiler.c.o  -o cmTC_e9adc 
+make[4]: Leaving directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+make[3]: Leaving directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+
+
+
+Detecting C compiler ABI info compiled with the following output:
+Change Dir: /home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/make cmTC_8b5c0/fast && make[3]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+/usr/bin/make -f CMakeFiles/cmTC_8b5c0.dir/build.make CMakeFiles/cmTC_8b5c0.dir/build
+make[4]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o
+/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-gcc --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot   -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3   -DNDEBUG   -v -o CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o   -c /home/bardo/FunKey-OS/FunKey/output/host/share/cmake-3.15/Modules/CMakeCCompilerABI.c
+Using built-in specs.
+COLLECT_GCC=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/arm-linux-gcc.br_real
+Target: arm-funkey-linux-musleabihf
+Configured with: ./configure --prefix=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --sysconfdir=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/etc --enable-static --target=arm-funkey-linux-musleabihf --with-sysroot=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/sysroot --enable-__cxa_atexit --with-gnu-ld --disable-libssp --disable-multilib --disable-decimal-float --with-gmp=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpc=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpfr=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-pkgversion='Buildroot 2020.11-341-g1f59bd3b48' --with-bugurl=http://bugs.buildroot.net/ --without-zstd --disable-libmpx --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-tls --enable-plugins --enable-lto --enable-threads --without-isl --without-cloog --with-abi=aapcs-linux --with-cpu=cortex-a7 --with-fpu=vfpv4 --with-float=hard --with-mode=arm --enable-languages=c,c++ --with-build-time-tools=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/bin --enable-shared --disable-libgomp
+Thread model: posix
+Supported LTO compression algorithms: zlib
+gcc version 10.2.0 (Buildroot 2020.11-341-g1f59bd3b48) 
+COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-mfloat-abi=hard' '-Ofast' '-O3' '-v' '-D' '__ARM_NEON__' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-D' 'NDEBUG' '-c' '-o' 'CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4'
+ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/cc1 -quiet -v -iprefix /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/ -isysroot ../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot -D __ARM_NEON__ -D _LARGEFILE_SOURCE -D _LARGEFILE64_SOURCE -D _FILE_OFFSET_BITS=64 -D NDEBUG ../../../../../../../host/share/cmake-3.15/Modules/CMakeCCompilerABI.c -quiet -dumpbase CMakeCCompilerABI.c -mabi=aapcs-linux -mfpu=vfpv4 -marm -mtune=cortex-a7 -mfpu=neon-vfpv4 -mvectorize-with-neon-quad -mfloat-abi=hard -mtls-dialect=gnu -march=armv7-a+neon-vfpv4 -auxbase-strip CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o -Ofast -O3 -version -fno-PIC -o /tmp/ccfBsEja.s
+GNU C17 (Buildroot 2020.11-341-g1f59bd3b48) version 10.2.0 (arm-funkey-linux-musleabihf)
+	compiled by GNU C version 9.3.0, GMP version 6.1.2, MPFR version 4.0.2, MPC version 1.1.0, isl version none
+GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+ignoring nonexistent directory "../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/local/include"
+ignoring duplicate directory "/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/../../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include"
+ignoring duplicate directory "/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/../../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include
+ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include
+ ../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/include
+End of search list.
+GNU C17 (Buildroot 2020.11-341-g1f59bd3b48) version 10.2.0 (arm-funkey-linux-musleabihf)
+	compiled by GNU C version 9.3.0, GMP version 6.1.2, MPFR version 4.0.2, MPC version 1.1.0, isl version none
+GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+Compiler executable checksum: 337051b704d9d24c00c1add36824c5fe
+COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-mfloat-abi=hard' '-Ofast' '-O3' '-v' '-D' '__ARM_NEON__' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-D' 'NDEBUG' '-c' '-o' 'CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4'
+ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/bin/as -v -march=armv7-a -mfloat-abi=hard -mfpu=vfpv4 -mfpu=neon-vfpv4 -meabi=5 -o CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o /tmp/ccfBsEja.s
+GNU assembler version 2.35.1 (arm-funkey-linux-musleabihf) using BFD version (GNU Binutils) 2.35.1
+COMPILER_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/bin/
+LIBRARY_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib/:../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/lib/:../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/lib/
+COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-mfloat-abi=hard' '-Ofast' '-O3' '-v' '-D' '__ARM_NEON__' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-D' 'NDEBUG' '-c' '-o' 'CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4'
+Linking C executable cmTC_8b5c0
+/home/bardo/FunKey-OS/FunKey/output/host/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8b5c0.dir/link.txt --verbose=1
+/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-gcc --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3   -DNDEBUG   -v CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o  -o cmTC_8b5c0 
+Using built-in specs.
+COLLECT_GCC=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/arm-linux-gcc.br_real
+COLLECT_LTO_WRAPPER=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/lto-wrapper
+Target: arm-funkey-linux-musleabihf
+Configured with: ./configure --prefix=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --sysconfdir=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/etc --enable-static --target=arm-funkey-linux-musleabihf --with-sysroot=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/sysroot --enable-__cxa_atexit --with-gnu-ld --disable-libssp --disable-multilib --disable-decimal-float --with-gmp=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpc=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpfr=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-pkgversion='Buildroot 2020.11-341-g1f59bd3b48' --with-bugurl=http://bugs.buildroot.net/ --without-zstd --disable-libmpx --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-tls --enable-plugins --enable-lto --enable-threads --without-isl --without-cloog --with-abi=aapcs-linux --with-cpu=cortex-a7 --with-fpu=vfpv4 --with-float=hard --with-mode=arm --enable-languages=c,c++ --with-build-time-tools=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/bin --enable-shared --disable-libgomp
+Thread model: posix
+Supported LTO compression algorithms: zlib
+gcc version 10.2.0 (Buildroot 2020.11-341-g1f59bd3b48) 
+COMPILER_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/bin/
+LIBRARY_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib/:/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/:/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib/
+COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-D' '__ARM_NEON__' '-mfloat-abi=hard' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-Ofast' '-O3' '-D' 'NDEBUG' '-v' '-o' 'cmTC_8b5c0' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4'
+ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/collect2 -plugin /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/liblto_plugin.so -plugin-opt=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccG6HP7C.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot --eh-frame-hdr -dynamic-linker /lib/ld-musl-armhf.so.1 -X -m armelf_linux_eabi -o cmTC_8b5c0 /home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crt1.o /home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crti.o /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/crtbegin.o -L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0 -L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc -L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib -L/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib -L/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/crtend.o /home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crtn.o
+COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-D' '__ARM_NEON__' '-mfloat-abi=hard' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-Ofast' '-O3' '-D' 'NDEBUG' '-v' '-o' 'cmTC_8b5c0' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4'
+make[4]: Leaving directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+make[3]: Leaving directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+
+
+
+Parsed C implicit include dir info from above output: rv=done
+  found start of include info
+  found start of implicit include info
+    add: [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include]
+    add: [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include]
+    add: [../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/include]
+  end of search list found
+  collapse include dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include] ==> [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/arm-funkey-linux-musleabihf/include]
+  collapse include dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include] ==> [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include]
+  collapse relative include dir [../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/include] ==> [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/include]
+  implicit include dirs: [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/arm-funkey-linux-musleabihf/include;/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include;/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/include]
+
+
+Parsed C implicit link information from above output:
+  link line regex: [^( *|.*[/\])(arm-linux-ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: /home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):/usr/bin/make cmTC_8b5c0/fast && make[3]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp']
+  ignore line: [/usr/bin/make -f CMakeFiles/cmTC_8b5c0.dir/build.make CMakeFiles/cmTC_8b5c0.dir/build]
+  ignore line: [make[4]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp']
+  ignore line: [Building C object CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o]
+  ignore line: [/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-gcc --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot   -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3   -DNDEBUG   -v -o CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o   -c /home/bardo/FunKey-OS/FunKey/output/host/share/cmake-3.15/Modules/CMakeCCompilerABI.c]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/arm-linux-gcc.br_real]
+  ignore line: [Target: arm-funkey-linux-musleabihf]
+  ignore line: [Configured with: ./configure --prefix=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --sysconfdir=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/etc --enable-static --target=arm-funkey-linux-musleabihf --with-sysroot=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/sysroot --enable-__cxa_atexit --with-gnu-ld --disable-libssp --disable-multilib --disable-decimal-float --with-gmp=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpc=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpfr=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-pkgversion='Buildroot 2020.11-341-g1f59bd3b48' --with-bugurl=http://bugs.buildroot.net/ --without-zstd --disable-libmpx --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-tls --enable-plugins --enable-lto --enable-threads --without-isl --without-cloog --with-abi=aapcs-linux --with-cpu=cortex-a7 --with-fpu=vfpv4 --with-float=hard --with-mode=arm --enable-languages=c,c++ --with-build-time-tools=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/bin --enable-shared --disable-libgomp]
+  ignore line: [Thread model: posix]
+  ignore line: [Supported LTO compression algorithms: zlib]
+  ignore line: [gcc version 10.2.0 (Buildroot 2020.11-341-g1f59bd3b48) ]
+  ignore line: [COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-mfloat-abi=hard' '-Ofast' '-O3' '-v' '-D' '__ARM_NEON__' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-D' 'NDEBUG' '-c' '-o' 'CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4']
+  ignore line: [ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/cc1 -quiet -v -iprefix /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/ -isysroot ../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot -D __ARM_NEON__ -D _LARGEFILE_SOURCE -D _LARGEFILE64_SOURCE -D _FILE_OFFSET_BITS=64 -D NDEBUG ../../../../../../../host/share/cmake-3.15/Modules/CMakeCCompilerABI.c -quiet -dumpbase CMakeCCompilerABI.c -mabi=aapcs-linux -mfpu=vfpv4 -marm -mtune=cortex-a7 -mfpu=neon-vfpv4 -mvectorize-with-neon-quad -mfloat-abi=hard -mtls-dialect=gnu -march=armv7-a+neon-vfpv4 -auxbase-strip CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o -Ofast -O3 -version -fno-PIC -o /tmp/ccfBsEja.s]
+  ignore line: [GNU C17 (Buildroot 2020.11-341-g1f59bd3b48) version 10.2.0 (arm-funkey-linux-musleabihf)]
+  ignore line: [	compiled by GNU C version 9.3.0, GMP version 6.1.2, MPFR version 4.0.2, MPC version 1.1.0, isl version none]
+  ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+  ignore line: [ignoring nonexistent directory "../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/local/include"]
+  ignore line: [ignoring duplicate directory "/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/../../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include"]
+  ignore line: [ignoring duplicate directory "/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/../../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include"]
+  ignore line: [#include "..." search starts here:]
+  ignore line: [#include <...> search starts here:]
+  ignore line: [ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include]
+  ignore line: [ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include]
+  ignore line: [ ../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/include]
+  ignore line: [End of search list.]
+  ignore line: [GNU C17 (Buildroot 2020.11-341-g1f59bd3b48) version 10.2.0 (arm-funkey-linux-musleabihf)]
+  ignore line: [	compiled by GNU C version 9.3.0, GMP version 6.1.2, MPFR version 4.0.2, MPC version 1.1.0, isl version none]
+  ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+  ignore line: [Compiler executable checksum: 337051b704d9d24c00c1add36824c5fe]
+  ignore line: [COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-mfloat-abi=hard' '-Ofast' '-O3' '-v' '-D' '__ARM_NEON__' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-D' 'NDEBUG' '-c' '-o' 'CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4']
+  ignore line: [ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/bin/as -v -march=armv7-a -mfloat-abi=hard -mfpu=vfpv4 -mfpu=neon-vfpv4 -meabi=5 -o CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o /tmp/ccfBsEja.s]
+  ignore line: [GNU assembler version 2.35.1 (arm-funkey-linux-musleabihf) using BFD version (GNU Binutils) 2.35.1]
+  ignore line: [COMPILER_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/bin/]
+  ignore line: [LIBRARY_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib/:../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/lib/:../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/lib/]
+  ignore line: [COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-mfloat-abi=hard' '-Ofast' '-O3' '-v' '-D' '__ARM_NEON__' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-D' 'NDEBUG' '-c' '-o' 'CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4']
+  ignore line: [Linking C executable cmTC_8b5c0]
+  ignore line: [/home/bardo/FunKey-OS/FunKey/output/host/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8b5c0.dir/link.txt --verbose=1]
+  ignore line: [/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-gcc --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3   -DNDEBUG   -v CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o  -o cmTC_8b5c0 ]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/arm-linux-gcc.br_real]
+  ignore line: [COLLECT_LTO_WRAPPER=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/lto-wrapper]
+  ignore line: [Target: arm-funkey-linux-musleabihf]
+  ignore line: [Configured with: ./configure --prefix=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --sysconfdir=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/etc --enable-static --target=arm-funkey-linux-musleabihf --with-sysroot=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/sysroot --enable-__cxa_atexit --with-gnu-ld --disable-libssp --disable-multilib --disable-decimal-float --with-gmp=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpc=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpfr=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-pkgversion='Buildroot 2020.11-341-g1f59bd3b48' --with-bugurl=http://bugs.buildroot.net/ --without-zstd --disable-libmpx --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-tls --enable-plugins --enable-lto --enable-threads --without-isl --without-cloog --with-abi=aapcs-linux --with-cpu=cortex-a7 --with-fpu=vfpv4 --with-float=hard --with-mode=arm --enable-languages=c,c++ --with-build-time-tools=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/bin --enable-shared --disable-libgomp]
+  ignore line: [Thread model: posix]
+  ignore line: [Supported LTO compression algorithms: zlib]
+  ignore line: [gcc version 10.2.0 (Buildroot 2020.11-341-g1f59bd3b48) ]
+  ignore line: [COMPILER_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/bin/]
+  ignore line: [LIBRARY_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib/:/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/:/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib/]
+  ignore line: [COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-D' '__ARM_NEON__' '-mfloat-abi=hard' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-Ofast' '-O3' '-D' 'NDEBUG' '-v' '-o' 'cmTC_8b5c0' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4']
+  link line: [ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/collect2 -plugin /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/liblto_plugin.so -plugin-opt=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccG6HP7C.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot --eh-frame-hdr -dynamic-linker /lib/ld-musl-armhf.so.1 -X -m armelf_linux_eabi -o cmTC_8b5c0 /home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crt1.o /home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crti.o /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/crtbegin.o -L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0 -L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc -L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib -L/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib -L/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/crtend.o /home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crtn.o]
+    arg [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/collect2] ==> ignore
+    arg [-plugin] ==> ignore
+    arg [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/liblto_plugin.so] ==> ignore
+    arg [-plugin-opt=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/lto-wrapper] ==> ignore
+    arg [-plugin-opt=-fresolution=/tmp/ccG6HP7C.res] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+    arg [-plugin-opt=-pass-through=-lc] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+    arg [--sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot] ==> ignore
+    arg [--eh-frame-hdr] ==> ignore
+    arg [-dynamic-linker] ==> ignore
+    arg [/lib/ld-musl-armhf.so.1] ==> ignore
+    arg [-X] ==> ignore
+    arg [-m] ==> ignore
+    arg [armelf_linux_eabi] ==> ignore
+    arg [-o] ==> ignore
+    arg [cmTC_8b5c0] ==> ignore
+    arg [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crt1.o] ==> ignore
+    arg [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crti.o] ==> ignore
+    arg [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/crtbegin.o] ==> ignore
+    arg [-L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0] ==> dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0]
+    arg [-L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc] ==> dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc]
+    arg [-L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib] ==> dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib]
+    arg [-L/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib] ==> dir [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib]
+    arg [-L/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib] ==> dir [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib]
+    arg [CMakeFiles/cmTC_8b5c0.dir/CMakeCCompilerABI.c.o] ==> ignore
+    arg [-lgcc] ==> lib [gcc]
+    arg [--push-state] ==> ignore
+    arg [--as-needed] ==> ignore
+    arg [-lgcc_s] ==> lib [gcc_s]
+    arg [--pop-state] ==> ignore
+    arg [-lc] ==> lib [c]
+    arg [-lgcc] ==> lib [gcc]
+    arg [--push-state] ==> ignore
+    arg [--as-needed] ==> ignore
+    arg [-lgcc_s] ==> lib [gcc_s]
+    arg [--pop-state] ==> ignore
+    arg [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/crtend.o] ==> ignore
+    arg [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crtn.o] ==> ignore
+  collapse library dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0] ==> [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/lib/gcc/arm-funkey-linux-musleabihf/10.2.0]
+  collapse library dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc] ==> [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/lib/gcc]
+  collapse library dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib] ==> [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/arm-funkey-linux-musleabihf/lib]
+  collapse library dir [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib] ==> [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib]
+  collapse library dir [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib] ==> [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib]
+  implicit libs: [gcc;gcc_s;c;gcc;gcc_s]
+  implicit dirs: [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/lib/gcc/arm-funkey-linux-musleabihf/10.2.0;/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/lib/gcc;/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/arm-funkey-linux-musleabihf/lib;/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib;/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib]
+  implicit fwks: []
+
+
+Determining if the CXX compiler works passed with the following output:
+Change Dir: /home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/make cmTC_6ac08/fast && make[3]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+/usr/bin/make -f CMakeFiles/cmTC_6ac08.dir/build.make CMakeFiles/cmTC_6ac08.dir/build
+make[4]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_6ac08.dir/testCXXCompiler.cxx.o
+/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-g++ --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot    -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3   -DNDEBUG   -o CMakeFiles/cmTC_6ac08.dir/testCXXCompiler.cxx.o -c /home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp/testCXXCompiler.cxx
+Linking CXX executable cmTC_6ac08
+/home/bardo/FunKey-OS/FunKey/output/host/bin/cmake -E cmake_link_script CMakeFiles/cmTC_6ac08.dir/link.txt --verbose=1
+/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-g++ --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot  -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3   -DNDEBUG    CMakeFiles/cmTC_6ac08.dir/testCXXCompiler.cxx.o  -o cmTC_6ac08 
+make[4]: Leaving directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+make[3]: Leaving directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+
+
+
+Detecting CXX compiler ABI info compiled with the following output:
+Change Dir: /home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/make cmTC_4f2d5/fast && make[3]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+/usr/bin/make -f CMakeFiles/cmTC_4f2d5.dir/build.make CMakeFiles/cmTC_4f2d5.dir/build
+make[4]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o
+/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-g++ --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot    -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3   -DNDEBUG   -v -o CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o -c /home/bardo/FunKey-OS/FunKey/output/host/share/cmake-3.15/Modules/CMakeCXXCompilerABI.cpp
+Using built-in specs.
+COLLECT_GCC=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/arm-linux-g++.br_real
+Target: arm-funkey-linux-musleabihf
+Configured with: ./configure --prefix=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --sysconfdir=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/etc --enable-static --target=arm-funkey-linux-musleabihf --with-sysroot=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/sysroot --enable-__cxa_atexit --with-gnu-ld --disable-libssp --disable-multilib --disable-decimal-float --with-gmp=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpc=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpfr=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-pkgversion='Buildroot 2020.11-341-g1f59bd3b48' --with-bugurl=http://bugs.buildroot.net/ --without-zstd --disable-libmpx --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-tls --enable-plugins --enable-lto --enable-threads --without-isl --without-cloog --with-abi=aapcs-linux --with-cpu=cortex-a7 --with-fpu=vfpv4 --with-float=hard --with-mode=arm --enable-languages=c,c++ --with-build-time-tools=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/bin --enable-shared --disable-libgomp
+Thread model: posix
+Supported LTO compression algorithms: zlib
+gcc version 10.2.0 (Buildroot 2020.11-341-g1f59bd3b48) 
+COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-mfloat-abi=hard' '-Ofast' '-O3' '-v' '-D' '__ARM_NEON__' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-D' 'NDEBUG' '-c' '-o' 'CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o' '-shared-libgcc' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4'
+ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/cc1plus -quiet -v -iprefix /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/ -isysroot ../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot -D_GNU_SOURCE -D __ARM_NEON__ -D _LARGEFILE_SOURCE -D _LARGEFILE64_SOURCE -D _FILE_OFFSET_BITS=64 -D NDEBUG ../../../../../../../host/share/cmake-3.15/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpbase CMakeCXXCompilerABI.cpp -mabi=aapcs-linux -mfpu=vfpv4 -marm -mtune=cortex-a7 -mfpu=neon-vfpv4 -mvectorize-with-neon-quad -mfloat-abi=hard -mtls-dialect=gnu -march=armv7-a+neon-vfpv4 -auxbase-strip CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o -Ofast -O3 -version -fno-PIC -o /tmp/ccJuei4w.s
+GNU C++14 (Buildroot 2020.11-341-g1f59bd3b48) version 10.2.0 (arm-funkey-linux-musleabihf)
+	compiled by GNU C version 9.3.0, GMP version 6.1.2, MPFR version 4.0.2, MPC version 1.1.0, isl version none
+GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+ignoring duplicate directory "/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/../../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0"
+ignoring duplicate directory "/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/../../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0/arm-funkey-linux-musleabihf"
+ignoring duplicate directory "/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/../../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0/backward"
+ignoring nonexistent directory "../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/local/include"
+ignoring duplicate directory "/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/../../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include"
+ignoring duplicate directory "/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/../../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0
+ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0/arm-funkey-linux-musleabihf
+ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0/backward
+ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include
+ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include
+ ../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/include
+End of search list.
+GNU C++14 (Buildroot 2020.11-341-g1f59bd3b48) version 10.2.0 (arm-funkey-linux-musleabihf)
+	compiled by GNU C version 9.3.0, GMP version 6.1.2, MPFR version 4.0.2, MPC version 1.1.0, isl version none
+GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+Compiler executable checksum: c93f7c38fa12d82152d24f7c1c419f2e
+COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-mfloat-abi=hard' '-Ofast' '-O3' '-v' '-D' '__ARM_NEON__' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-D' 'NDEBUG' '-c' '-o' 'CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o' '-shared-libgcc' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4'
+ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/bin/as -v -march=armv7-a -mfloat-abi=hard -mfpu=vfpv4 -mfpu=neon-vfpv4 -meabi=5 -o CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccJuei4w.s
+GNU assembler version 2.35.1 (arm-funkey-linux-musleabihf) using BFD version (GNU Binutils) 2.35.1
+COMPILER_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/bin/
+LIBRARY_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib/:../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/lib/:../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/lib/
+COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-mfloat-abi=hard' '-Ofast' '-O3' '-v' '-D' '__ARM_NEON__' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-D' 'NDEBUG' '-c' '-o' 'CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o' '-shared-libgcc' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4'
+Linking CXX executable cmTC_4f2d5
+/home/bardo/FunKey-OS/FunKey/output/host/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4f2d5.dir/link.txt --verbose=1
+/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-g++ --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot  -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3   -DNDEBUG   -v CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o  -o cmTC_4f2d5 
+Using built-in specs.
+COLLECT_GCC=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/arm-linux-g++.br_real
+COLLECT_LTO_WRAPPER=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/lto-wrapper
+Target: arm-funkey-linux-musleabihf
+Configured with: ./configure --prefix=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --sysconfdir=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/etc --enable-static --target=arm-funkey-linux-musleabihf --with-sysroot=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/sysroot --enable-__cxa_atexit --with-gnu-ld --disable-libssp --disable-multilib --disable-decimal-float --with-gmp=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpc=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpfr=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-pkgversion='Buildroot 2020.11-341-g1f59bd3b48' --with-bugurl=http://bugs.buildroot.net/ --without-zstd --disable-libmpx --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-tls --enable-plugins --enable-lto --enable-threads --without-isl --without-cloog --with-abi=aapcs-linux --with-cpu=cortex-a7 --with-fpu=vfpv4 --with-float=hard --with-mode=arm --enable-languages=c,c++ --with-build-time-tools=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/bin --enable-shared --disable-libgomp
+Thread model: posix
+Supported LTO compression algorithms: zlib
+gcc version 10.2.0 (Buildroot 2020.11-341-g1f59bd3b48) 
+COMPILER_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/bin/
+LIBRARY_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib/:/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/:/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib/
+COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-D' '__ARM_NEON__' '-mfloat-abi=hard' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-Ofast' '-O3' '-D' 'NDEBUG' '-v' '-o' 'cmTC_4f2d5' '-shared-libgcc' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4'
+ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/collect2 -plugin /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/liblto_plugin.so -plugin-opt=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccOyrpp2.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot --eh-frame-hdr -dynamic-linker /lib/ld-musl-armhf.so.1 -X -m armelf_linux_eabi -o cmTC_4f2d5 /home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crt1.o /home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crti.o /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/crtbegin.o -L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0 -L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc -L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib -L/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib -L/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/crtend.o /home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crtn.o
+COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-D' '__ARM_NEON__' '-mfloat-abi=hard' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-Ofast' '-O3' '-D' 'NDEBUG' '-v' '-o' 'cmTC_4f2d5' '-shared-libgcc' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4'
+make[4]: Leaving directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+make[3]: Leaving directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+
+
+
+Parsed CXX implicit include dir info from above output: rv=done
+  found start of include info
+  found start of implicit include info
+    add: [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0]
+    add: [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0/arm-funkey-linux-musleabihf]
+    add: [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0/backward]
+    add: [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include]
+    add: [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include]
+    add: [../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/include]
+  end of search list found
+  collapse include dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0] ==> [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/arm-funkey-linux-musleabihf/include/c++/10.2.0]
+  collapse include dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0/arm-funkey-linux-musleabihf] ==> [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/arm-funkey-linux-musleabihf/include/c++/10.2.0/arm-funkey-linux-musleabihf]
+  collapse include dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0/backward] ==> [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/arm-funkey-linux-musleabihf/include/c++/10.2.0/backward]
+  collapse include dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include] ==> [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/arm-funkey-linux-musleabihf/include]
+  collapse include dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include] ==> [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include]
+  collapse relative include dir [../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/include] ==> [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/include]
+  implicit include dirs: [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/arm-funkey-linux-musleabihf/include/c++/10.2.0;/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/arm-funkey-linux-musleabihf/include/c++/10.2.0/arm-funkey-linux-musleabihf;/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/arm-funkey-linux-musleabihf/include/c++/10.2.0/backward;/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/arm-funkey-linux-musleabihf/include;/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include;/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/include]
+
+
+Parsed CXX implicit link information from above output:
+  link line regex: [^( *|.*[/\])(arm-linux-ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: /home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):/usr/bin/make cmTC_4f2d5/fast && make[3]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp']
+  ignore line: [/usr/bin/make -f CMakeFiles/cmTC_4f2d5.dir/build.make CMakeFiles/cmTC_4f2d5.dir/build]
+  ignore line: [make[4]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp']
+  ignore line: [Building CXX object CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o]
+  ignore line: [/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-g++ --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot    -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3   -DNDEBUG   -v -o CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o -c /home/bardo/FunKey-OS/FunKey/output/host/share/cmake-3.15/Modules/CMakeCXXCompilerABI.cpp]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/arm-linux-g++.br_real]
+  ignore line: [Target: arm-funkey-linux-musleabihf]
+  ignore line: [Configured with: ./configure --prefix=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --sysconfdir=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/etc --enable-static --target=arm-funkey-linux-musleabihf --with-sysroot=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/sysroot --enable-__cxa_atexit --with-gnu-ld --disable-libssp --disable-multilib --disable-decimal-float --with-gmp=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpc=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpfr=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-pkgversion='Buildroot 2020.11-341-g1f59bd3b48' --with-bugurl=http://bugs.buildroot.net/ --without-zstd --disable-libmpx --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-tls --enable-plugins --enable-lto --enable-threads --without-isl --without-cloog --with-abi=aapcs-linux --with-cpu=cortex-a7 --with-fpu=vfpv4 --with-float=hard --with-mode=arm --enable-languages=c,c++ --with-build-time-tools=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/bin --enable-shared --disable-libgomp]
+  ignore line: [Thread model: posix]
+  ignore line: [Supported LTO compression algorithms: zlib]
+  ignore line: [gcc version 10.2.0 (Buildroot 2020.11-341-g1f59bd3b48) ]
+  ignore line: [COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-mfloat-abi=hard' '-Ofast' '-O3' '-v' '-D' '__ARM_NEON__' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-D' 'NDEBUG' '-c' '-o' 'CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o' '-shared-libgcc' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4']
+  ignore line: [ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/cc1plus -quiet -v -iprefix /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/ -isysroot ../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot -D_GNU_SOURCE -D __ARM_NEON__ -D _LARGEFILE_SOURCE -D _LARGEFILE64_SOURCE -D _FILE_OFFSET_BITS=64 -D NDEBUG ../../../../../../../host/share/cmake-3.15/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpbase CMakeCXXCompilerABI.cpp -mabi=aapcs-linux -mfpu=vfpv4 -marm -mtune=cortex-a7 -mfpu=neon-vfpv4 -mvectorize-with-neon-quad -mfloat-abi=hard -mtls-dialect=gnu -march=armv7-a+neon-vfpv4 -auxbase-strip CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o -Ofast -O3 -version -fno-PIC -o /tmp/ccJuei4w.s]
+  ignore line: [GNU C++14 (Buildroot 2020.11-341-g1f59bd3b48) version 10.2.0 (arm-funkey-linux-musleabihf)]
+  ignore line: [	compiled by GNU C version 9.3.0, GMP version 6.1.2, MPFR version 4.0.2, MPC version 1.1.0, isl version none]
+  ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+  ignore line: [ignoring duplicate directory "/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/../../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0"]
+  ignore line: [ignoring duplicate directory "/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/../../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0/arm-funkey-linux-musleabihf"]
+  ignore line: [ignoring duplicate directory "/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/../../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0/backward"]
+  ignore line: [ignoring nonexistent directory "../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/local/include"]
+  ignore line: [ignoring duplicate directory "/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/../../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include"]
+  ignore line: [ignoring duplicate directory "/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/../../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include"]
+  ignore line: [#include "..." search starts here:]
+  ignore line: [#include <...> search starts here:]
+  ignore line: [ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0]
+  ignore line: [ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0/arm-funkey-linux-musleabihf]
+  ignore line: [ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include/c++/10.2.0/backward]
+  ignore line: [ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/include]
+  ignore line: [ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/include]
+  ignore line: [ ../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/include]
+  ignore line: [End of search list.]
+  ignore line: [GNU C++14 (Buildroot 2020.11-341-g1f59bd3b48) version 10.2.0 (arm-funkey-linux-musleabihf)]
+  ignore line: [	compiled by GNU C version 9.3.0, GMP version 6.1.2, MPFR version 4.0.2, MPC version 1.1.0, isl version none]
+  ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+  ignore line: [Compiler executable checksum: c93f7c38fa12d82152d24f7c1c419f2e]
+  ignore line: [COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-mfloat-abi=hard' '-Ofast' '-O3' '-v' '-D' '__ARM_NEON__' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-D' 'NDEBUG' '-c' '-o' 'CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o' '-shared-libgcc' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4']
+  ignore line: [ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/bin/as -v -march=armv7-a -mfloat-abi=hard -mfpu=vfpv4 -mfpu=neon-vfpv4 -meabi=5 -o CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccJuei4w.s]
+  ignore line: [GNU assembler version 2.35.1 (arm-funkey-linux-musleabihf) using BFD version (GNU Binutils) 2.35.1]
+  ignore line: [COMPILER_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/bin/]
+  ignore line: [LIBRARY_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib/:../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/lib/:../../../../../../../host/arm-buildroot-linux-musleabihf/sysroot/usr/lib/]
+  ignore line: [COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-mfloat-abi=hard' '-Ofast' '-O3' '-v' '-D' '__ARM_NEON__' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-D' 'NDEBUG' '-c' '-o' 'CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o' '-shared-libgcc' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4']
+  ignore line: [Linking CXX executable cmTC_4f2d5]
+  ignore line: [/home/bardo/FunKey-OS/FunKey/output/host/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4f2d5.dir/link.txt --verbose=1]
+  ignore line: [/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-g++ --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot  -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3   -DNDEBUG   -v CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o  -o cmTC_4f2d5 ]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/arm-linux-g++.br_real]
+  ignore line: [COLLECT_LTO_WRAPPER=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/lto-wrapper]
+  ignore line: [Target: arm-funkey-linux-musleabihf]
+  ignore line: [Configured with: ./configure --prefix=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --sysconfdir=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/etc --enable-static --target=arm-funkey-linux-musleabihf --with-sysroot=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/sysroot --enable-__cxa_atexit --with-gnu-ld --disable-libssp --disable-multilib --disable-decimal-float --with-gmp=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpc=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-mpfr=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host --with-pkgversion='Buildroot 2020.11-341-g1f59bd3b48' --with-bugurl=http://bugs.buildroot.net/ --without-zstd --disable-libmpx --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-tls --enable-plugins --enable-lto --enable-threads --without-isl --without-cloog --with-abi=aapcs-linux --with-cpu=cortex-a7 --with-fpu=vfpv4 --with-float=hard --with-mode=arm --enable-languages=c,c++ --with-build-time-tools=/home/vincent/Workspace/FunKey/FunKey-OS/SDK/output/host/arm-funkey-linux-musleabihf/bin --enable-shared --disable-libgomp]
+  ignore line: [Thread model: posix]
+  ignore line: [Supported LTO compression algorithms: zlib]
+  ignore line: [gcc version 10.2.0 (Buildroot 2020.11-341-g1f59bd3b48) ]
+  ignore line: [COMPILER_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/bin/]
+  ignore line: [LIBRARY_PATH=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/:/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib/:/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/:/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib/]
+  ignore line: [COLLECT_GCC_OPTIONS='-mabi=aapcs-linux' '-mfpu=vfpv4' '-marm' '-fno-PIC'  '-mtune=cortex-a7' '-mfpu=neon-vfpv4' '-mvectorize-with-neon-quad' '-D' '__ARM_NEON__' '-mfloat-abi=hard' '-D' '_LARGEFILE_SOURCE' '-D' '_LARGEFILE64_SOURCE' '-D' '_FILE_OFFSET_BITS=64' '-Ofast' '-O3' '-D' 'NDEBUG' '-v' '-o' 'cmTC_4f2d5' '-shared-libgcc' '-mtls-dialect=gnu' '-march=armv7-a+neon-vfpv4']
+  link line: [ /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/collect2 -plugin /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/liblto_plugin.so -plugin-opt=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccOyrpp2.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot --eh-frame-hdr -dynamic-linker /lib/ld-musl-armhf.so.1 -X -m armelf_linux_eabi -o cmTC_4f2d5 /home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crt1.o /home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crti.o /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/crtbegin.o -L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0 -L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc -L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib -L/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib -L/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/crtend.o /home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crtn.o]
+    arg [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/collect2] ==> ignore
+    arg [-plugin] ==> ignore
+    arg [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/liblto_plugin.so] ==> ignore
+    arg [-plugin-opt=/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../libexec/gcc/arm-funkey-linux-musleabihf/10.2.0/lto-wrapper] ==> ignore
+    arg [-plugin-opt=-fresolution=/tmp/ccOyrpp2.res] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+    arg [-plugin-opt=-pass-through=-lc] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+    arg [--sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot] ==> ignore
+    arg [--eh-frame-hdr] ==> ignore
+    arg [-dynamic-linker] ==> ignore
+    arg [/lib/ld-musl-armhf.so.1] ==> ignore
+    arg [-X] ==> ignore
+    arg [-m] ==> ignore
+    arg [armelf_linux_eabi] ==> ignore
+    arg [-o] ==> ignore
+    arg [cmTC_4f2d5] ==> ignore
+    arg [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crt1.o] ==> ignore
+    arg [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crti.o] ==> ignore
+    arg [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/crtbegin.o] ==> ignore
+    arg [-L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0] ==> dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0]
+    arg [-L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc] ==> dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc]
+    arg [-L/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib] ==> dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib]
+    arg [-L/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib] ==> dir [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib]
+    arg [-L/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib] ==> dir [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib]
+    arg [CMakeFiles/cmTC_4f2d5.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+    arg [-lstdc++] ==> lib [stdc++]
+    arg [-lm] ==> lib [m]
+    arg [-lgcc_s] ==> lib [gcc_s]
+    arg [-lgcc] ==> lib [gcc]
+    arg [-lc] ==> lib [c]
+    arg [-lgcc_s] ==> lib [gcc_s]
+    arg [-lgcc] ==> lib [gcc]
+    arg [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/crtend.o] ==> ignore
+    arg [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib/crtn.o] ==> ignore
+  collapse library dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0] ==> [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/lib/gcc/arm-funkey-linux-musleabihf/10.2.0]
+  collapse library dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc] ==> [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/lib/gcc]
+  collapse library dir [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/bin/../lib/gcc/arm-funkey-linux-musleabihf/10.2.0/../../../../arm-funkey-linux-musleabihf/lib] ==> [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/arm-funkey-linux-musleabihf/lib]
+  collapse library dir [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib] ==> [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib]
+  collapse library dir [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib] ==> [/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib]
+  implicit libs: [stdc++;m;gcc_s;gcc;c;gcc_s;gcc]
+  implicit dirs: [/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/lib/gcc/arm-funkey-linux-musleabihf/10.2.0;/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/lib/gcc;/home/bardo/FunKey-OS/FunKey/output/host/opt/ext-toolchain/arm-funkey-linux-musleabihf/lib;/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/lib;/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot/usr/lib]
+  implicit fwks: []
+
+
+Determining if the include file pthread.h exists passed with the following output:
+Change Dir: /home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/make cmTC_e9a05/fast && make[3]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+/usr/bin/make -f CMakeFiles/cmTC_e9a05.dir/build.make CMakeFiles/cmTC_e9a05.dir/build
+make[4]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_e9a05.dir/CheckIncludeFile.c.o
+/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-gcc --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot   -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3   -DNDEBUG   -o CMakeFiles/cmTC_e9a05.dir/CheckIncludeFile.c.o   -c /home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp/CheckIncludeFile.c
+Linking C executable cmTC_e9a05
+/home/bardo/FunKey-OS/FunKey/output/host/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e9a05.dir/link.txt --verbose=1
+/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-gcc --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3   -DNDEBUG    CMakeFiles/cmTC_e9a05.dir/CheckIncludeFile.c.o  -o cmTC_e9a05 
+make[4]: Leaving directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+make[3]: Leaving directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+
+
+
+Performing C SOURCE FILE Test CMAKE_HAVE_LIBC_PTHREAD succeeded with the following output:
+Change Dir: /home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/make cmTC_20b56/fast && make[3]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+/usr/bin/make -f CMakeFiles/cmTC_20b56.dir/build.make CMakeFiles/cmTC_20b56.dir/build
+make[4]: Entering directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_20b56.dir/src.c.o
+/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-gcc --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot   -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3 -DCMAKE_HAVE_LIBC_PTHREAD  -DNDEBUG   -o CMakeFiles/cmTC_20b56.dir/src.c.o   -c /home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp/src.c
+Linking C executable cmTC_20b56
+/home/bardo/FunKey-OS/FunKey/output/host/bin/cmake -E cmake_link_script CMakeFiles/cmTC_20b56.dir/link.txt --verbose=1
+/home/bardo/FunKey-OS/FunKey/output/host/bin/arm-linux-gcc --sysroot=/home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Ofast -O3 -DCMAKE_HAVE_LIBC_PTHREAD  -DNDEBUG    CMakeFiles/cmTC_20b56.dir/src.c.o  -o cmTC_20b56 
+make[4]: Leaving directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+make[3]: Leaving directory '/home/bardo/FunKey-OS/FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/buildroot-build/CMakeFiles/CMakeTmp'
+
+
+Source file was:
+#include <pthread.h>
+
+void* test_func(void* data)
+{
+  return data;
+}
+
+int main(void)
+{
+  pthread_t thread;
+  pthread_create(&thread, NULL, test_func, NULL);
+  pthread_detach(thread);
+  pthread_join(thread, NULL);
+  pthread_atfork(NULL, NULL, NULL);
+  pthread_exit(NULL);
+
+  return 0;
+}
+

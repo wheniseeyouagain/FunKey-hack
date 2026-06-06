@@ -113,13 +113,6 @@ function launch_tests_up_until_magnet {
 	fi
 	sync
 
-	## Dump power info from AXP209
-	echo "AXP209 DUMP BATTERY:" 
-	cat /sys/class/power_supply/axp20x-battery/uevent
-	echo "AXP209 DUMP USB:"
-	cat /sys/class/power_supply/axp20x-usb//uevent
-	sync
-
 	## Launch prod screen test display
 	echo "TEST DISPLAY:" 
 	sync

@@ -130,13 +130,10 @@ is_share_started () {
 
 is_usb_data_connected () {
 
-    # Get USB state
-    local usb_present=$(cat /sys/class/power_supply/axp20x-usb/present)
-
-    # Get udc state
+    # USB detection via UDC only (AXP209 VBUS sense removed)
     local udc_state=$(cat /sys/class/udc/musb-hdrc.1.auto/state)
 
-    if [ "x${udc_state}" = "xconfigured" -a "${usb_present}" -eq 1 ]; then
+    if [ "x${udc_state}" = "xconfigured" ]; then
 
 	# Connected succesfully to a host
 	echo "yes"

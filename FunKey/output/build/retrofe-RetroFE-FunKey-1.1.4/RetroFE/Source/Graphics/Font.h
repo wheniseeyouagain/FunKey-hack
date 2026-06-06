@@ -67,4 +67,5 @@ private:
     SDL_Color color_;
     bool loadGlyph(unsigned int charCode);
     bool growTexture(int minHeight);
+    bool initialized_;
 };

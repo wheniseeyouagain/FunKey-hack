@@ -166,6 +166,7 @@ index b1b6f34..0000000 100755
      SDL_Color color_;
 +    bool loadGlyph(unsigned int charCode);
 +    bool growTexture(int minHeight);
++    bool initialized_;
  };
 diff --git a/RetroFE/Source/Graphics/Font.cpp b/RetroFE/Source/Graphics/Font.cpp
 index 34e440d..0000000 100755
@@ -192,6 +193,7 @@ index 34e440d..0000000 100755
 +    , atlasX_(0)
 +    , atlasY_(0)
 +    , atlasRowHeight_(0)
++    , initialized_(false)
  {
  }
 @@
@@ -223,6 +225,9 @@ index 34e440d..0000000 100755
 @@
  bool Font::initialize()
  {
++    if (initialized_)
++        return true;
++
 -    TTF_Font *font = TTF_OpenFont(fontPath_.c_str(), fontSize_);
 -
 -    if (!font)
@@ -343,6 +348,7 @@ index 34e440d..0000000 100755
          info->surface = NULL;
      }
 @@
++    initialized_ = true;
      return true;
  }
 +
@@ -489,7 +495,8 @@ index 34e440d..0000000 100755
          atlas.erase(atlasIt);
          atlasIt = atlas.begin();
      }
- 
+
++    initialized_ = false;
  }
 diff --git a/RetroFE/Source/Graphics/Component/Text.cpp b/RetroFE/Source/Graphics/Component/Text.cpp
 index 47e34a2..0000000 100755
@@ -535,6 +542,27 @@ index 47e34a2..0000000 100755
              SDL_Rect charRect = glyph.rect;
              float h = static_cast<float>( charRect.h * scale );
              float w = static_cast<float>( (charRect.w?charRect.w:glyph.advance) * scale );
+@@
+     freeGraphicsMemory( );
+     textData_.clear();
+ }
+
+ void Text::freeGraphicsMemory( )
+ {
+     Component::freeGraphicsMemory( );
+-    textData_.clear();
+ }
+
+ void Text::allocateGraphicsMemory( )
+@@
+     float oldWidth       = baseViewInfo.Width;
+     float oldHeight      = baseViewInfo.Height;
+-    float oldImageWidth  = baseViewInfo.ImageHeight;
+-    float oldImageHeight = baseViewInfo.ImageWidth;
++    float oldImageWidth  = baseViewInfo.ImageWidth;
++    float oldImageHeight = baseViewInfo.ImageHeight;
+
+     baseViewInfo.Width       = imageWidth*scale;
 diff --git a/RetroFE/Source/Graphics/Component/ReloadableText.cpp b/RetroFE/Source/Graphics/Component/ReloadableText.cpp
 index 2d1ba6f..0000000 100755
 --- a/RetroFE/Source/Graphics/Component/ReloadableText.cpp
@@ -693,4 +721,12 @@ index 4bb5c79..0000000 100755
                  {
                      break;
                  }
-*** End of patch
+@@
+        float oldWidth       = baseViewInfo.Width;
+        float oldHeight      = baseViewInfo.Height;
+-        float oldImageWidth  = baseViewInfo.ImageHeight;
+-        float oldImageHeight = baseViewInfo.ImageWidth;
++        float oldImageWidth  = baseViewInfo.ImageWidth;
++        float oldImageHeight = baseViewInfo.ImageHeight;
+
+        baseViewInfo.Width       = imageWidth*scale;

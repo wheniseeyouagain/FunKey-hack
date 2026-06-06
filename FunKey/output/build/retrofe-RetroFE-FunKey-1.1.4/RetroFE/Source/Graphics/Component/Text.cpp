@@ -43,7 +43,6 @@ Text::~Text( )
 void Text::freeGraphicsMemory( )
 {
     Component::freeGraphicsMemory( );
-    textData_.clear();
 }
 
 void Text::allocateGraphicsMemory( )
@@ -140,8 +139,8 @@ void Text::draw( )
 
     float oldWidth       = baseViewInfo.Width;
     float oldHeight      = baseViewInfo.Height;
-    float oldImageWidth  = baseViewInfo.ImageHeight;
-    float oldImageHeight = baseViewInfo.ImageWidth;
+    float oldImageWidth  = baseViewInfo.ImageWidth;
+    float oldImageHeight = baseViewInfo.ImageHeight;
 
     baseViewInfo.Width       = imageWidth*scale;
     baseViewInfo.Height      = baseViewInfo.FontSize;

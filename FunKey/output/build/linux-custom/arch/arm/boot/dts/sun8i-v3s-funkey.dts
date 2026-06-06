@@ -65,11 +65,6 @@
 		power-supply = <&reg_vcc3v3>;
 	};
 
-	bat: battery {
-		compatible = "simple-battery";
-		constant-charge-current-max-microamp = <400000>;
-	};
-
 	gpio_keys {
 		compatible = "gpio-keys-polled";
 		poll-interval = <20>;
@@ -91,51 +86,51 @@
 		};
 
 		key-b {
-			label = "B(PE22)";
+			label = "B(PE21)";
 			linux,code = <KEY_B>;
-			gpios = <&pio 4 22 GPIO_ACTIVE_LOW>;
+			gpios = <&pio 4 21 GPIO_ACTIVE_LOW>;
 			debounce-interval = <30>;
 		};
 
 		key-up {
-			label = "UP(PG0)";
+			label = "UP(PE22)";
 			linux,code = <KEY_U>;
-			gpios = <&pio 6 0 GPIO_ACTIVE_LOW>;
+			gpios = <&pio 4 22 GPIO_ACTIVE_LOW>;
 			debounce-interval = <30>;
 		};
 
 		key-left {
-			label = "LEFT(PG1)";
+			label = "LEFT(PE23)";
 			linux,code = <KEY_L>;
-			gpios = <&pio 6 1 GPIO_ACTIVE_LOW>;
+			gpios = <&pio 4 23 GPIO_ACTIVE_LOW>;
 			debounce-interval = <30>;
 		};
 
 		key-right {
-			label = "RIGHT(PG2)";
+			label = "RIGHT(PE24)";
 			linux,code = <KEY_R>;
-			gpios = <&pio 6 2 GPIO_ACTIVE_LOW>;
+			gpios = <&pio 4 24 GPIO_ACTIVE_LOW>;
 			debounce-interval = <30>;
 		};
 
 		key-down {
-			label = "DOWN(PG3)";
+			label = "DOWN(PG0)";
 			linux,code = <KEY_D>;
-			gpios = <&pio 6 3 GPIO_ACTIVE_LOW>;
+			gpios = <&pio 6 0 GPIO_ACTIVE_LOW>;
 			debounce-interval = <30>;
 		};
 
 		key-select {
-			label = "SELECT(PG4)";
+			label = "SELECT(PG1)";
 			linux,code = <KEY_K>;
-			gpios = <&pio 6 4 GPIO_ACTIVE_LOW>;
+			gpios = <&pio 6 1 GPIO_ACTIVE_LOW>;
 			debounce-interval = <30>;
 		};
 
 		key-start {
-			label = "START(PG5)";
+			label = "START(PG2)";
 			linux,code = <KEY_S>;
-			gpios = <&pio 6 5 GPIO_ACTIVE_LOW>;
+			gpios = <&pio 6 2 GPIO_ACTIVE_LOW>;
 			debounce-interval = <30>;
 		};
 
@@ -157,7 +152,7 @@
 
 &pio {
 	funkey_keys_pins: funkey-keys-pins {
-		pins = "PE20", "PF6", "PE22", "PG0", "PG1", "PG2", "PG3", "PG4", "PG5", "PB0", "PB1";
+		pins = "PE20", "PF6", "PE21", "PE22", "PE23", "PE24", "PG0", "PG1", "PG2", "PB0", "PB1";
 		function = "gpio_in";
 		bias-pull-up;
 	};
@@ -182,15 +177,6 @@
 
 &i2c0 {
 	status = "okay";
-
-	axp209: pmic@34 {
-		compatible = "x-powers,axp209";
-		reg = <0x34>;
-		interrupt-parent = <&pio>;
-		interrupts = <1 3 IRQ_TYPE_EDGE_FALLING>;
-		interrupt-controller;
-		#interrupt-cells = <1>;
-	};
 };
 
 &mmc0 {
@@ -207,58 +193,6 @@
 	status = "okay";
 };
 
-#include "axp209.dtsi"
-
-&ac_power_supply {
-	status = "okay";
-};
-
-&axp_gpio {
-	status = "okay";
-};
-
-&battery_power_supply {
-	status = "okay";
-	monitored-battery = <&bat>;
-};
-
-&usb_power_supply {
-	status = "okay";
-};
-
-&reg_dcdc2 {
-	regulator-always-on;
-	regulator-min-microvolt = <1000000>;
-	regulator-max-microvolt = <1400000>;
-	regulator-name = "vdd-cpu-sys-ephy";
-};
-
-&reg_dcdc3 {
-	regulator-always-on;
-	regulator-min-microvolt = <3000000>;
-	regulator-max-microvolt = <3450000>;
-	regulator-name = "vcc-io-ephy-mcsi-usb";
-};
-
-&reg_ldo1 {
-	regulator-min-microvolt = <3000000>;
-	regulator-max-microvolt = <3600000>;
-	regulator-name = "vcc-rtc";
-};
-
-&reg_ldo2 {
-	regulator-always-on;
-	regulator-min-microvolt = <2800000>;
-	regulator-max-microvolt = <3300000>;
-	regulator-name = "avcc-pll";
-};
-
-// &reg_ldo3 {
-// 	regulator-always-on;
-//     regulator-min-microvolt = <1800000>;
-//     regulator-max-microvolt = <1825000>;
-//     regulator-name = "vcc-dram";
-// };
 
 &reg_vcc3v0 {
 	regulator-always-on;

@@ -4,10 +4,37 @@ br.log
 .vscode/*
 /docker/*
 .github/*
-FunKey/output/**
-!FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/
-!FunKey/output/build/picoarch-HEAD/
-!FunKey/output/build/linux-custom/arch/arm/boot/dts/sun8i-v3s-funkey.dts
+# 只忽略 output/ 的直接子项，不阻止递归遍历
+FunKey/output/*
+# 放行 build/ 目录本身，让 git 能进入查找 whitelist
+!FunKey/output/build/
+# 排除 build/ 的直接子项（后续逐层放行特定目录）
+FunKey/output/build/*
+
+# === retrofe 源码：逐层放行 ===
+!FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/
+FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/*
+!FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/
+FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/*
+!FunKey/output/build/retrofe-RetroFE-FunKey-1.1.4/RetroFE/Source/**
+
+# === picoarch 源码：放行所有文件 ===
+!FunKey/output/build/picoarch-HEAD/**
+
+# === fkgpiod 源码：只跟踪 .c .h .conf ===
+!FunKey/output/build/fkgpiod-fkgpiod-FunKey-1.0.1/
+!FunKey/output/build/fkgpiod-fkgpiod-FunKey-1.0.1/**
+FunKey/output/build/fkgpiod-fkgpiod-FunKey-1.0.1/*
+!FunKey/output/build/fkgpiod-fkgpiod-FunKey-1.0.1/*.c
+!FunKey/output/build/fkgpiod-fkgpiod-FunKey-1.0.1/*.h
+!FunKey/output/build/fkgpiod-fkgpiod-FunKey-1.0.1/*.conf
+
+# === linux-custom：放行特定文件 ===
+!FunKey/output/build/linux-custom/**
+
+# 全局排除特定文件类型
+FunKey/output/**/*.o
+FunKey/output/**/*.includecache
 Recovery/
 SDK/
 download/

@@ -35,6 +35,7 @@ Font::Font(std::string fontPath, int fontSize, SDL_Color color)
     , atlasX_(0)
     , atlasY_(0)
     , atlasRowHeight_(0)
+    , initialized_(false)
 {
 }
 
@@ -84,6 +85,9 @@ bool Font::getRect(unsigned int charCode, GlyphInfo &glyph)
 
 bool Font::initialize()
 {
+    if (initialized_)
+        return true;
+
     font_ = TTF_OpenFont(fontPath_.c_str(), fontSize_);
 
     if (!font_)
@@ -166,6 +170,7 @@ bool Font::initialize()
     atlasWidth = atlasWidth_;
     atlasHeight = atlasHeight_;
 
+    initialized_ = true;
     return true;
 }
 
@@ -315,6 +320,7 @@ void Font::deInitialize()
         atlasIt = atlas.begin();
     }
 
+    initialized_ = false;
 }
 
 

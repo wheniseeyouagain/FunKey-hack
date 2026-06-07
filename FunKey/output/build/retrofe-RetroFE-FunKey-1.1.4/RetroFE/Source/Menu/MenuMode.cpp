@@ -160,53 +160,7 @@ void MenuMode::stop( ){
 }
 
 
-void MenuMode::draw_progress_bar(SDL_Surface * surface, uint16_t x, uint16_t y, uint16_t width,
-		uint16_t height, uint8_t percentage, uint16_t nb_bars){
-	/// ------ Init Variables ------
-	uint16_t line_width = 1; //px
-	uint16_t padding_bars_ratio = 3;
-	uint16_t nb_full_bars = 0;
 
-	/// ------ Check values ------
-	percentage = (percentage > 100)?100:percentage;
-	x = (x > (surface->w-1))?(surface->w-1):x;
-	y = (y > surface->h-1)?(surface->h-1):y;
-	width = (width < line_width*2+1)?(line_width*2+1):width;
-	width = (width > surface->w-x-1)?(surface->w-x-1):width;
-	height = (height < line_width*2+1)?(line_width*2+1):height;
-	height = (height > surface->h-y-1)?(surface->h-y-1):height;
-	uint16_t nb_bars_max = ( width * padding_bars_ratio  /  (line_width*2+1) + 1 ) / (padding_bars_ratio+1);
-	nb_bars = (nb_bars > nb_bars_max)?nb_bars_max:nb_bars;
-	uint16_t bar_width = (width / nb_bars)*padding_bars_ratio/(padding_bars_ratio+1)+1;
-	uint16_t bar_padding_x = bar_width/padding_bars_ratio;
-	nb_full_bars = nb_bars*percentage/100;
-
-	/// ------ draw full bars ------
-	for (int i = 0; i < nb_full_bars; ++i)
-	{
-		/// ---- draw one bar ----
-		//MENU_DEBUG_PRINTF("Drawing filled bar %d\n", i);
-		SDL_Rect rect = {x+ i*(bar_width +bar_padding_x),
-				y, bar_width, height};
-		SDL_FillRect(surface, &rect, SDL_MapRGB(surface->format, GRAY_MAIN_R, GRAY_MAIN_G, GRAY_MAIN_B));
-	}
-
-	/// ------ draw full bars ------
-	for (int i = 0; i < (nb_bars-nb_full_bars); ++i)
-	{
-		/// ---- draw one bar ----
-		//MENU_DEBUG_PRINTF("Drawing empty bar %d\n", i);
-		SDL_Rect rect = {x+ i*(bar_width +bar_padding_x) + nb_full_bars*(bar_width +bar_padding_x),
-				y, bar_width, height};
-		SDL_FillRect(surface, &rect, SDL_MapRGB(surface->format, GRAY_MAIN_R, GRAY_MAIN_G, GRAY_MAIN_B));
-
-		SDL_Rect rect2 = {x+ i*(bar_width +bar_padding_x) + line_width + nb_full_bars*(bar_width +bar_padding_x),
-				y + line_width, bar_width - line_width*2, height - line_width*2};
-		SDL_FillRect(surface, &rect2, SDL_MapRGB(surface->format, WHITE_MAIN_R, WHITE_MAIN_R, WHITE_MAIN_R));
-	}
-
-
-}
 
 
 void MenuMode::add_menu_zone(ENUM_MENU_TYPE menu_type){
@@ -342,27 +296,24 @@ void MenuMode::draw_menu_item(SDL_Surface *surface, int idx, int y, bool selecte
 	case MENU_TYPE_BRIGHTNESS:
 		sprintf(text_tmp, "BRIGHTNESS     %d%%", brightness_percentage);
 		break;
-	case MENU_TYPE_SAVE:
-		sprintf(text_tmp, menu_confirmation ? "SAVE? SLOT %d" : "SAVE  SLOT %d", savestate_slot+1);
-		break;
-	case MENU_TYPE_LOAD:
-		sprintf(text_tmp, menu_confirmation ? "LOAD? SLOT %d" : "LOAD  SLOT %d", savestate_slot+1);
-		break;
-	case MENU_TYPE_ASPECT_RATIO:
-		sprintf(text_tmp, "ASPECT  %s", aspect_ratio_name[aspect_ratio]);
-		break;
+
+
+
 	case MENU_TYPE_USB:
-		sprintf(text_tmp, "USB  %s", usb_sharing ? "EJECT" : "MOUNT");
+		if(menu_confirmation && selected){
+			sprintf(text_tmp, "USB  %s?", usb_sharing ? "EJECT" : "MOUNT");
+		}
+		else{
+			sprintf(text_tmp, "USB  %s", usb_sharing ? "EJECT" : "MOUNT");
+		}
 		break;
 	case MENU_TYPE_THEME:
 		curLayoutName = (char*)Utils::getFileName( (config->layouts_.at(indexChooseLayout)).first ).c_str();
 		sprintf(text_tmp, "THEME  %s", curLayoutName);
 		break;
-	case MENU_TYPE_EXIT:
-		sprintf(text_tmp, "%s", menu_confirmation ? "EXIT GAME?" : "EXIT GAME");
-		break;
+
 	case MENU_TYPE_POWERDOWN:
-		sprintf(text_tmp, "%s", menu_confirmation ? "POWER OFF?" : "POWERDOWN");
+		sprintf(text_tmp, "%s", (menu_confirmation && selected) ? "POWER OFF?" : "POWERDOWN");
 		break;
 	default:
 		text_tmp[0] = '\0';
@@ -467,6 +418,9 @@ int MenuMode::launch( )
 						menu_confirmation = 0;
 						screen_refresh = 1;
 					}
+					else{
+						stop_menu_loop = 1;
+					}
 					break;
 
 				case SDLK_q:
@@ -525,21 +479,7 @@ int MenuMode::launch( )
 						system(shell_cmd);
 						screen_refresh = 1;
 					}
-					else if(idx_menus[menuItem] == MENU_TYPE_SAVE){
-						MENU_DEBUG_PRINTF("Save Slot DOWN\n");
-						savestate_slot = (!savestate_slot)?(MAX_SAVE_SLOTS-1):(savestate_slot-1);
-						screen_refresh = 1;
-					}
-					else if(idx_menus[menuItem] == MENU_TYPE_LOAD){
-						MENU_DEBUG_PRINTF("Load Slot DOWN\n");
-						savestate_slot = (!savestate_slot)?(MAX_SAVE_SLOTS-1):(savestate_slot-1);
-						screen_refresh = 1;
-					}
-					else if(idx_menus[menuItem] == MENU_TYPE_ASPECT_RATIO){
-						MENU_DEBUG_PRINTF("Aspect Ratio DOWN\n");
-						aspect_ratio = (!aspect_ratio)?(NB_ASPECT_RATIOS_TYPES-1):(aspect_ratio-1);
-						screen_refresh = 1;
-					}
+
 					else if(idx_menus[menuItem] == MENU_TYPE_THEME){
 						MENU_DEBUG_PRINTF("Theme previous\n");
 						indexChooseLayout = (!indexChooseLayout)?(config->layouts_.size()-1):(indexChooseLayout-1);
@@ -565,21 +505,7 @@ int MenuMode::launch( )
 						system(shell_cmd);
 						screen_refresh = 1;
 					}
-					else if(idx_menus[menuItem] == MENU_TYPE_SAVE){
-						MENU_DEBUG_PRINTF("Save Slot UP\n");
-						savestate_slot = (savestate_slot+1)%MAX_SAVE_SLOTS;
-						screen_refresh = 1;
-					}
-					else if(idx_menus[menuItem] == MENU_TYPE_LOAD){
-						MENU_DEBUG_PRINTF("Load Slot UP\n");
-						savestate_slot = (savestate_slot+1)%MAX_SAVE_SLOTS;
-						screen_refresh = 1;
-					}
-					else if(idx_menus[menuItem] == MENU_TYPE_ASPECT_RATIO){
-						MENU_DEBUG_PRINTF("Aspect Ratio UP\n");
-						aspect_ratio = (aspect_ratio+1)%NB_ASPECT_RATIOS_TYPES;
-						screen_refresh = 1;
-					}
+
 					else if(idx_menus[menuItem] == MENU_TYPE_THEME){
 						MENU_DEBUG_PRINTF("Theme next\n");
 						indexChooseLayout = (indexChooseLayout+1)%config->layouts_.size();
@@ -589,31 +515,7 @@ int MenuMode::launch( )
 
 				case SDLK_a:
 				case SDLK_RETURN:
-					if(idx_menus[menuItem] == MENU_TYPE_SAVE){
-						if(menu_confirmation){
-							MENU_DEBUG_PRINTF("Saving in slot %d\n", savestate_slot);
-							menu_screen_refresh(menuItem, 0, 0, menu_confirmation, 1);
-							stop_menu_loop = 1;
-						}
-						else{
-							MENU_DEBUG_PRINTF("Save game - asking confirmation\n");
-							menu_confirmation = 1;
-							screen_refresh = 1;
-						}
-					}
-					else if(idx_menus[menuItem] == MENU_TYPE_LOAD){
-						if(menu_confirmation){
-							MENU_DEBUG_PRINTF("Loading in slot %d\n", savestate_slot);
-							menu_screen_refresh(menuItem, 0, 0, menu_confirmation, 1);
-							stop_menu_loop = 1;
-						}
-						else{
-							MENU_DEBUG_PRINTF("Save game - asking confirmation\n");
-							menu_confirmation = 1;
-							screen_refresh = 1;
-						}
-					}
-					else if(idx_menus[menuItem] == MENU_TYPE_USB){
+					if(idx_menus[menuItem] == MENU_TYPE_USB){
 						MENU_DEBUG_PRINTF("USB %s\n", usb_sharing?"unmount":"mount");
 						if(menu_confirmation){
 							MENU_DEBUG_PRINTF("%s USB - confirmed\n", usb_sharing?"Unmount":"Mount");
@@ -646,19 +548,6 @@ int MenuMode::launch( )
 						}
 						else{
 							MENU_DEBUG_PRINTF("Theme change - asking confirmation\n");
-							menu_confirmation = 1;
-							screen_refresh = 1;
-						}
-					}
-					else if(idx_menus[menuItem] == MENU_TYPE_EXIT){
-						MENU_DEBUG_PRINTF("Exit game\n");
-						if(menu_confirmation){
-							MENU_DEBUG_PRINTF("Exit game - confirmed\n");
-							stop_menu_loop = 1;
-							returnCode = MENU_RETURN_EXIT;
-						}
-						else{
-							MENU_DEBUG_PRINTF("Exit game - asking confirmation\n");
 							menu_confirmation = 1;
 							screen_refresh = 1;
 						}

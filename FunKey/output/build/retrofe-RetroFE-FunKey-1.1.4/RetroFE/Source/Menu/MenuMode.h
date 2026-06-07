@@ -98,8 +98,6 @@ public:
         static int savestate_slot;*/
 
 private:
-    static void draw_progress_bar(SDL_Surface * surface, uint16_t x, uint16_t y, uint16_t width,
-            uint16_t height, uint8_t percentage, uint16_t nb_bars);
     static void add_menu_zone(ENUM_MENU_TYPE menu_type);
     static void init_menu_zones();
     static void init_menu_system_values();
@@ -125,9 +123,6 @@ private:
 
     static SDL_Color text_color;
     static SDL_Color highlight_color;
-    static uint16_t width_progress_bar;
-    static uint16_t height_progress_bar;
-
     static int volume_percentage;
     static int brightness_percentage;
 

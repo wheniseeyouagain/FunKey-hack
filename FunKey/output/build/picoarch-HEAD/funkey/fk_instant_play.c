@@ -31,7 +31,6 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <string.h>
-#include "fk_menu.h"
 #include "fk_instant_play.h"
 #include "core.h"
 #include "overrides.h"
@@ -41,6 +40,7 @@
 #ifndef SHELL_CMD_POWERDOWN
 #define SHELL_CMD_POWERDOWN                 "powerdown"
 #define SHELL_CMD_POWERDOWN_HANDLE          "powerdown handle"
+#define SHELL_CMD_INSTANT_PLAY          "instant_play"
 #endif
 
 #define AUTOSAVE_SLOT 99
@@ -61,8 +61,7 @@ static void handle_sigusr1(int signal)
 
     printf("Caught signal USR1(%d)\n", signal);
 
-    /* Exit menu if it was launched */
-    FK_EndMenu();
+    /* FK_EndMenu() removed (fk_menu deleted) */
 
     /* Send command to cancel any previously scheduled powerdown */
     fp = popen(SHELL_CMD_POWERDOWN_HANDLE, "r");

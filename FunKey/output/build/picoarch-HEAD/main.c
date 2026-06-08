@@ -23,7 +23,11 @@ char save_template_path[MAX_PATH];
 #endif
 
 #ifdef FUNKEY_S
-#include "funkey/fk_menu.h"
+#include <SDL/SDL.h>
+
+/* Notification defines (moved from deleted fk_menu.h) */
+#define NOTIF_SECONDS_DISP          2
+#define SHELL_CMD_NOTIF_SET                "notif set"
 #include "funkey/fk_instant_play.h"
 bool should_suspend = false;
 #endif
@@ -338,9 +342,7 @@ void load_config_keys(void)
 			}
 #ifdef FUNKEY_S
 			/* Force fn+down to be bound to standard change scaler action */
-			if (defbinds[IN_BIND_OFFS(i, IN_BINDTYPE_EMU)] == 1 << EACTION_NEXT_SCALER) {
-				in_bind_key(0, i, 1 << EACTION_NEXT_SCALER, IN_BINDTYPE_EMU, 0);
-			}
+			{} /* EACTION_NEXT_SCALER removed, no longer used */
 			/* Force fn+j to be bound to decrease zoom level (-10%) */
 			if (defbinds[IN_BIND_OFFS(i, IN_BINDTYPE_EMU)] == 1 << EACTION_PREVIOUS_ZOOM_STEP) {
 				in_bind_key(0, i, 1 << EACTION_PREVIOUS_ZOOM_STEP, IN_BINDTYPE_EMU, 0);
@@ -448,9 +450,6 @@ static void perform_emu_action(void) {
 		screenshot();
 		break;
 #ifdef FUNKEY_S
-	case EACTION_NEXT_SCALER:
-		FK_NextAspectRatio();
-		break;
 	case EACTION_PREVIOUS_ZOOM_STEP:
 		if (zoom_level >= 0) {
 			zoom_level = MAX(0, zoom_level - 10);
@@ -710,15 +709,6 @@ int main(int argc, char **argv) {
 	core_load();
 
 #ifdef FUNKEY_S
-	if (IMG_Init(IMG_INIT_JPG | IMG_INIT_PNG | IMG_INIT_TIF | IMG_INIT_WEBP) == 0) {
-		PA_ERROR("Error initializing SDL_Image\n");
-		quit(-1);
-	}
-
-	if (TTF_Init() == -1) {
-		PA_ERROR("Error initializing SDL_ttf\n");
-		quit(-1);
-	}
 #endif
 
 	if (core_load_content(content)) {
@@ -750,7 +740,6 @@ int main(int argc, char **argv) {
 	}
 
 #ifdef FUNKEY_S
-	FK_InitMenu();
 	FK_Resume();
 	FK_InitInstantPlay(argc, argv);
 #endif
@@ -777,9 +766,6 @@ int main(int argc, char **argv) {
 void finish(void) {
 #ifdef FUNKEY_S
 	FK_Autosave();
-	FK_EndMenu();
-	TTF_Quit();
-	IMG_Quit();
 #endif
 
 	menu_finish();

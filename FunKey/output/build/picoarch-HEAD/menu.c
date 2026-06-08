@@ -981,8 +981,8 @@ static menu_entry e_menu_main[] =
 	mee_handler_id("Cheats",             MA_MAIN_CHEATS,      menu_loop_cheats),
 	mee_handler   ("Options",                                 menu_loop_options),
 	mee_handler_id("Reset game",         MA_MAIN_RESET_GAME,  main_menu_handler),
-	mee_handler_id("Load new game",      MA_MAIN_CONTENT_SEL, menu_loop_select_content),
-	mee_handler_id("About",              MA_MAIN_CREDITS,     main_menu_handler),
+	//mee_handler_id("Load new game",      MA_MAIN_CONTENT_SEL, menu_loop_select_content), // hidden
+	//mee_handler_id("About",              MA_MAIN_CREDITS,     main_menu_handler), // hidden
 	mee_handler_id("Exit",               MA_MAIN_EXIT,        main_menu_handler),
 	mee_end,
 };

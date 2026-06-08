@@ -138,10 +138,9 @@ ifeq ($(platform), trimui)
 	CFLAGS += -mcpu=arm926ej-s -mtune=arm926ej-s -fno-PIC -DCONTENT_DIR='"/mnt/SDCARD/Roms"'
 	LDFLAGS += -fno-PIC
 else ifeq ($(platform), funkey-s)
-	SOURCES += plat_funkey.c funkey/fk_menu.c funkey/fk_instant_play.c
+	SOURCES += plat_funkey.c funkey/fk_instant_play.c
 	CFLAGS += -DCONTENT_DIR='"/mnt"' -DFUNKEY_S
 	LDFLAGS += -fPIC
-	LDFLAGS += -lSDL_image -lSDL_ttf # For fk_menu
 	core_platform = unix-armv7-hardfloat-neon
 else ifeq ($(platform), unix)
 	SOURCES += plat_linux.c

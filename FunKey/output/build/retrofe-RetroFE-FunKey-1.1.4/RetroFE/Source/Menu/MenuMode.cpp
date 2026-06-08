@@ -158,6 +158,141 @@ void MenuMode::end( )
 void MenuMode::stop( ){
 	stop_menu_loop = 1;
 }
+/****************************/
+/*    Quick Resume Menu     */
+/****************************/
+int MenuMode::launchResumeMenu( )
+{
+	MENU_DEBUG_PRINTF("Launch Quick Resume Menu\n");
+
+	SDL_Surface *virtual_hw_screen = SDL::getWindow();
+	SDL_Event event;
+	uint32_t prev_ms = SDL_GetTicks();
+	uint32_t cur_ms;
+	uint8_t screen_refresh = 1;
+	int choice = RESUME_GAME_CHOICE;
+	static const char *options[] = {"RESUME GAME", "NEW GAME"};
+	const int nb_options = 2;
+
+	/// Save prev key repeat params and set new Key repeat
+	SDL_GetKeyRepeat(&backup_key_repeat_delay, &backup_key_repeat_interval);
+	if(SDL_EnableKeyRepeat(SDL_DEFAULT_REPEAT_DELAY, SDL_DEFAULT_REPEAT_INTERVAL)){
+		MENU_ERROR_PRINTF("ERROR with SDL_EnableKeyRepeat: %s\n", SDL_GetError());
+	}
+
+	/// ------ Copy currently displayed screen -------
+	SDL_Surface *bg = SDL_CreateRGBSurface(SDL_SWSURFACE,
+			virtual_hw_screen->w, virtual_hw_screen->h, 32, 0, 0, 0, 0);
+	if(bg){
+		SDL_BlitSurface(virtual_hw_screen, NULL, bg, NULL);
+	}
+
+	/// ------ Main loop ---------
+	while (1)
+	{
+		/// -------- Handle Keyboard Events ---------
+		while (SDL_PollEvent(&event))
+			switch(event.type)
+			{
+			case SDL_QUIT:
+				SDL_FreeSurface(bg);
+				return RESUME_CANCELLED;
+
+			case SDL_KEYDOWN:
+				switch (event.key.keysym.sym)
+				{
+				case SDLK_b:
+				case SDLK_q:
+				case SDLK_ESCAPE:
+					SDL_FreeSurface(bg);
+					return RESUME_CANCELLED;
+
+				case SDLK_u:
+				case SDLK_UP:
+					MENU_DEBUG_PRINTF("UP\n");
+					choice = (choice == 0) ? (nb_options - 1) : 0;
+					screen_refresh = 1;
+					break;
+
+				case SDLK_d:
+				case SDLK_DOWN:
+					MENU_DEBUG_PRINTF("DOWN\n");
+					choice = (choice == 0) ? 1 : 0;
+					screen_refresh = 1;
+					break;
+
+				case SDLK_a:
+				case SDLK_RETURN:
+					MENU_DEBUG_PRINTF("Resume choice: %d (%s)\n", choice, options[choice]);
+					SDL_FreeSurface(bg);
+					return choice;
+
+				default:
+					break;
+				}
+				break;
+			}
+
+		/// --------- Handle FPS ---------
+		cur_ms = SDL_GetTicks();
+		if(cur_ms-prev_ms < 1000/FPS_MENU){
+			SDL_Delay(1000/FPS_MENU - (cur_ms-prev_ms));
+		}
+		prev_ms = SDL_GetTicks();
+
+		/// --------- Refresh screen ---------
+		if(screen_refresh){
+			/* Blit backup (game list screenshot) and dim it */
+			if(bg){
+				SDL_BlitSurface(bg, NULL, virtual_hw_screen, NULL);
+			}
+
+			/* Dim overlay */
+			{
+				SDL_Surface *dim = SDL_CreateRGBSurface(SDL_SWSURFACE,
+					SCREEN_HORIZONTAL_SIZE, SCREEN_VERTICAL_SIZE, 32, 0, 0, 0, 0);
+				if(dim){
+					SDL_FillRect(dim, NULL, SDL_MapRGB(dim->format, 0, 0, 0));
+					SDL_SetAlpha(dim, SDL_SRCALPHA, MENU_OVERLAY_ALPHA);
+					SDL_BlitSurface(dim, NULL, virtual_hw_screen, NULL);
+					SDL_FreeSurface(dim);
+				}
+			}
+
+			/* Draw the two options using the same RetroFE menu style */
+			int total_height = nb_options * MENU_ITEM_HEIGHT;
+			int start_y = (SCREEN_VERTICAL_SIZE - total_height) / 2;
+			if(start_y < MENU_ITEM_START_Y) start_y = MENU_ITEM_START_Y;
+
+			for(int i = 0; i < nb_options; i++){
+				int y = start_y + i * MENU_ITEM_HEIGHT + MENU_ITEM_HEIGHT / 2;
+				bool selected = (i == choice);
+
+				/* Selector ">" */
+				SDL_Surface *sel = TTF_RenderText_Blended(menu_title_font,
+					selected ? ">" : " ", highlight_color);
+				if(sel){
+					SDL_Rect pos = {6, y - sel->h / 2};
+					SDL_BlitSurface(sel, NULL, virtual_hw_screen, &pos);
+					SDL_FreeSurface(sel);
+				}
+
+				/* Label */
+				SDL_Color col = selected ? highlight_color : text_color;
+				SDL_Surface *txt = TTF_RenderText_Blended(menu_title_font,
+					options[i], col);
+				if(txt){
+					SDL_Rect pos = {20, y - txt->h / 2};
+					SDL_BlitSurface(txt, NULL, virtual_hw_screen, &pos);
+					SDL_FreeSurface(txt);
+				}
+			}
+
+			SDL::renderAndFlipWindow();
+			screen_refresh = 0;
+		}
+	}
+}
 
 
 

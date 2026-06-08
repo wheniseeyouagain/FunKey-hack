@@ -781,11 +781,29 @@ void RetroFE::run( )
             state = RETROFE_IDLE;
             break;
 
-        // Launching game; start onGameEnter animation
+        // Launching game; show Quick Resume Menu first (before enter animation)
         case RETROFE_LAUNCH_ENTER:
-            currentPage_->enterGame( );  // Start onGameEnter animation
-            currentPage_->playSelect( ); // Play launch sound
-            state = RETROFE_LAUNCH_REQUEST;
+            {
+                /* Always show Quick Resume Menu — game list is still on screen
+                   so background capture shows the full game list. */
+                int resumeChoice = MenuMode::launchResumeMenu();
+                if (resumeChoice == RESUME_CANCELLED) {
+                    input_.resetStates( );
+                    forceRender(true);
+                    state = RETROFE_IDLE;
+                    break;
+                }
+
+                setenv("INSTANT_PLAY_RESUME",
+                       resumeChoice == RESUME_GAME_CHOICE ? "1" : "0", 1);
+            }
+            /* Launch directly — skip enterGame/exitGame animation to avoid
+               white flash. Screen will go black when launchEnter frees
+               graphics memory, then picoarch takes over. */
+            launchEnter( );
+            l.run(nextPageItem_->collectionInfo->name, nextPageItem_);
+            launchExit( );
+            state = RETROFE_IDLE;
             break;
 
         // Wait for onGameEnter animation to finish; launch game; start onGameExit animation
@@ -793,15 +811,12 @@ void RetroFE::run( )
             if ( currentPage_->isIdle( ) && !currentPage_->isSelectPlaying( ) )
             {
                 nextPageItem_ = currentPage_->getSelectedItem( );
+
                 launchEnter( );
                 l.run(nextPageItem_->collectionInfo->name, nextPageItem_);
 
                 launchExit( );
                 currentPage_->exitGame( );
-
-                // Warning test this
-                /*currentPage_->onNewItemSelected( );
-                currentPage_->reallocateMenuSpritePoints( );*/
 
                 state = RETROFE_LAUNCH_EXIT;
             }

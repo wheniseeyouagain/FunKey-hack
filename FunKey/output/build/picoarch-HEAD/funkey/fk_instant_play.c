@@ -30,6 +30,7 @@
 
 #include <stdio.h>
 #include <unistd.h>
+#include <string.h>
 #include "fk_menu.h"
 #include "fk_instant_play.h"
 #include "core.h"
@@ -160,15 +161,14 @@ void FK_Resume(void)
         if (instant_play) {
             resume_slot = AUTOSAVE_SLOT;
         } else {
-            SDL_Surface *screen = SDL_GetVideoSurface();
-            int resume = FK_RunResumeMenu(screen);
-            if (resume == RESUME_YES) {
+            /* Check env var set by RetroFE Quick Resume Menu */
+            const char *env_val = getenv("INSTANT_PLAY_RESUME");
+            if (env_val && strcmp(env_val, "1") == 0) {
                 resume_slot = AUTOSAVE_SLOT;
             } else {
-                /* ensure no accidental resume if user cancelled */
+                /* new game or cancelled — don't resume */
                 resume_slot = -1;
             }
-                plat_video_menu_leave();
         }
     }
 

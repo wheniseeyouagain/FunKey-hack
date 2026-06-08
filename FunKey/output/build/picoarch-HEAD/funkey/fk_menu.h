@@ -155,7 +155,6 @@ extern void FK_InitMenu(void);
 #endif
 extern void FK_EndMenu(void);
 extern int FK_RunMenu(SDL_Surface *screen);
-extern int FK_RunResumeMenu(SDL_Surface *screen);
 extern void FK_StopMenu(void);
 
 #ifdef HAS_MENU_ASPECT_RATIO

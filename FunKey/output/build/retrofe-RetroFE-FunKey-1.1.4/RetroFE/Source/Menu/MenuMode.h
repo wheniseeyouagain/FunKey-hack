@@ -21,8 +21,15 @@ typedef enum{
 typedef enum{
     MENU_RETURN_OK,
     MENU_RETURN_EXIT,
+    MENU_RETURN_RESUME,
     NB_MENU_RETURN_CODES,
 } ENUM_MENU_RETURN_CODES;
+
+typedef enum{
+    RESUME_GAME_CHOICE,
+    NEW_GAME_CHOICE,
+    RESUME_CANCELLED = -1,
+} ENUM_RESUME_CHOICE;
 
 
 ///------ Definition of the different aspect ratios
@@ -63,6 +70,7 @@ public:
     static void     end();
     static int      launch( );
     static void     stop( );
+    static int      launchResumeMenu( );  /* return: 1=resume, 0=new game, -1=cancelled */
 
     /*static SDL_Surface * draw_screen;
 

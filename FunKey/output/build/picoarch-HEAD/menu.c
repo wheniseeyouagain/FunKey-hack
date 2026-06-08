@@ -436,6 +436,7 @@ finish:
 	return ret;
 }
 
+/*
 static int menu_loop_select_content(int id, int keys) {
 	const char *fname = select_content();
 
@@ -445,7 +446,8 @@ static int menu_loop_select_content(int id, int keys) {
 	new_fname = fname;
 
 	return 1;
-}
+}*/
+
 
 static void load_new_content(const char *fname) {
 	const struct core_override *override = get_overrides();

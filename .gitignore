@@ -1,6 +1,5 @@
 br.log
 /images/*
-*.so
 .vscode/*
 /docker/*
 .github/*

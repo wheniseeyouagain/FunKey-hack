@@ -1,9 +1,12 @@
 # Global definitions
-platform   ?= unix
+platform   ?= funkey-s
 core_platform ?= $(platform)
 
+export PATH := /home/bardo/FunKey-OS/FunKey/output/host/bin:$(PATH)
+CROSS_COMPILE ?= arm-linux-
 CC        = $(CROSS_COMPILE)gcc
-SYSROOT   = $(shell $(CC) --print-sysroot)
+CXX       = $(CROSS_COMPILE)g++
+SYSROOT   = /home/bardo/FunKey-OS/FunKey/output/host/arm-buildroot-linux-musleabihf/sysroot
 
 PROCS     = -j4
 
@@ -28,7 +31,7 @@ LDFLAGS    = -lc -ldl -lgcc -lm -lSDL -lasound -lpng -lz -Wl,--gc-sections -flto
 CORES = bluemsx chimerasnes ecwolf fceumm fmsx gambatte gme gpsp mame2000 mednafen_lynx mednafen_ngp mednafen_pce_fast mednafen_wswan pcsx_rearmed picodrive pokemini prboom quicknes smsplus-gx snes9x2002 snes9x2005 stella2014 tyrquake vitaquake2 $(EXTRA_CORES)
 
 ifneq ($(platform), trimui)
-CORES := $(CORES) dosbox-pure fake-08 fbalpha2012 snes9x2005_plus snes9x2010
+CORES := $(CORES) dosbox-pure fake08 fbalpha2012 snes9x2005_plus snes9x2010
 endif
 
 # CORES = dosbox-pure
@@ -51,11 +54,11 @@ ecwolf_REPO = https://github.com/libretro/ecwolf
 ecwolf_BUILD_PATH = ecwolf/src/libretro
 ecwolf_TYPES = wl6,n3d,sod,sdm,wl1,pk3
 
-fake-08_REPO = https://github.com/jtothebell/fake-08
-fake-08_BUILD_PATH = fake-08/platform/libretro
-fake-08_MAKEFILE = Makefile
-fake-08_CORE = fake08_libretro.so
-fake-08_TYPES = p8,png
+fake08_REPO = https://github.com/jtothebell/fake-08
+fake08_BUILD_PATH = fake08/platform/libretro
+fake08_MAKEFILE = Makefile
+fake08_CORE = fake08_libretro.so
+fake08_TYPES = p8,png
 
 fbalpha2012_BUILD_PATH = fbalpha2012/svn-current/trunk
 fbalpha2012_MAKEFILE = makefile.libretro
@@ -451,10 +454,10 @@ dosbox-pure_ROM_DIR = /mnt/DOS
 dosbox-pure_ICON_URL = https://raw.githubusercontent.com/MiyooCFW/gmenu2x/gmenunx/assets/miyoo/skins/PixUI/icons/dosbox.png
 dosbox-pure_ICON = dosbox
 
-fake-08_NAME = fake-08
-fake-08_ROM_DIR = /mnt/PICO-8
-fake-08_ICON_URL = https://raw.githubusercontent.com/jtothebell/fake-08/master/platform/vita/sce_sys/icon0.png
-fake-08_ICON = icon0
+fake08_NAME = fake08
+fake08_ROM_DIR = /mnt/PICO-8
+fake08_ICON_URL = https://raw.githubusercontent.com/jtothebell/fake-08/master/platform/vita/sce_sys/icon0.png
+fake08_ICON = icon0
 
 fbalpha2012_NAME = fba2012
 fbalpha2012_ROM_DIR = /mnt/Arcade

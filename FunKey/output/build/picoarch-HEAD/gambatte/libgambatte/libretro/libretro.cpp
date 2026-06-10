@@ -782,8 +782,6 @@ static void blend_frames_mix(void)
    }
 }
 
-<<<<<<<
-=======
 /* Same as blend_frames_mix, but blending already blended frames to
  * simulate lcd response */
 static void blend_frames_lcd_ghost_fastest(void)
@@ -819,10 +817,6 @@ static void blend_frames_lcd_ghost_fastest(void)
    }
 }
 
-static void blend_frames_lcd_ghost(void)
-{
-   gambatte::video_pixel_t *curr   = video_buf;
->>>>>>>
 /* Index of the oldest frame in the lcd-ghost history ring.
  * Each blend_frames_lcd_ghost call advances it by one. The slot
  * the index points to is overwritten with the current frame's

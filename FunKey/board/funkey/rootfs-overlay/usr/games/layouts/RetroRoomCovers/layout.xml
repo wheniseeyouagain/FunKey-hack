@@ -7,19 +7,16 @@
     <sound type="highlight" src="sounds/highlight.wav"/>
     <sound type="select"    src="sounds/select.wav"/>
 
-    <!-- Background image for games (sub menu) -->
+    <!-- 游戏列表背景 -->
     <image src="images/games_background.png" x="center" y="center" yOrigin="center" xOrigin="center" height="stretch" width="stretch" layer="0" alpha="1">
         <onExit>                   <set duration=".3"><animate type="alpha" to="0"/></set></onExit>
     </image>
 
 
-    <!--Main Menu - Index 0-->
-    <!-- This is the main menu itself. 
+    <!--首页 - Index 0-->
+    <!-- 首页背景 
         It is horizontal and set to show the game logo image named "system" 
         in the currently selected collection's folder instead of text -->
-
-
-
         <reloadableImage mode="layout" type="bg" alpha="0" x="center" y="center" yOrigin="center" xOrigin="center" layer="2" dithering="false">
             <onEnter><set duration=".3"><animate type="alpha" to="1" algorithm="easeinquadratic"/></set></onEnter>
             <onExit><set duration=".3"><animate type="alpha" to="0.5" algorithm="easeinquadratic"/></set></onExit>

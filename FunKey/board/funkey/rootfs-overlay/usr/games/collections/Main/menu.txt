@@ -1,19 +1,16 @@
-Game Boy
-Game Boy Color
 Game Boy Advance
-Pokemon Mini
+Game Boy Color
+Game Boy
 NES
 SNES
-Game Gear
-Sega Master System
-Sega Genesis
-PCE-TurboGrafx
-Atari lynx
-Neo Geo Pocket
-WonderSwan
 PS1
 Final Burn Alpha 2012
 MAME 2000
 PICO-8
-Libretro
-Native games
+Pokemon Mini
+Game Gear
+Sega Master System
+Sega Genesis
+PCE-TurboGrafx
+Neo Geo Pocket
+WonderSwan

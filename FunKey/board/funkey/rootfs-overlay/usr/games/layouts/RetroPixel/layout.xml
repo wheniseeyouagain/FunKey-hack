@@ -1,0 +1,106 @@
+<layout width="240" height="240" loadFontSize="12" fontSize="12" fontColor="ffffff">
+
+
+    <sound type="load"      src="sounds/load.wav"/>
+    <sound type="unload"    src="sounds/unload.wav"/>
+    <sound type="highlight" src="sounds/highlight.wav"/>
+    <sound type="select"    src="sounds/select.wav"/>
+
+    
+    <!--主菜单选中背景-->
+    <reloadableImage mode="layout" type="system_bg" alpha="0" xOrigin="center" yOrigin="center" x="center" y="center" width="stretch" height="stretch" layer="0">
+        <onEnter><set duration=".3"><animate type="alpha" to="1"/></set></onEnter>
+    </reloadableImage>
+
+
+    <!--游戏列表背景(无游戏封面时)-->
+    <reloadableImage mode="systemlayout" type="system_bg" alpha="1" xOrigin="center" yOrigin="center" x="center" y="center" width="stretch" height="stretch" layer="0"/>
+
+
+    <!--游戏列表背景(游戏封面)-->
+    <reloadableImage type="artwork_front" alpha="0" xOrigin="center" yOrigin="center" x="center" y="center" width="stretch" height="stretch" layer="1">
+        <onMenuEnter  menuIndex="1"><set duration=".3"><animate type="alpha" to="1"/></set></onMenuEnter>
+        <onMenuExit  menuIndex="1"><set duration=".3"><animate type="alpha" to="0"/></set></onMenuExit>
+        <onHighlightEnter menuIndex="1"><set duration=".1"><animate type="alpha" to="1"/></set></onHighlightEnter>
+        <onMenuScroll     menuIndex="1"><set duration=".1"><animate type="alpha" to="0"/></set></onMenuScroll>
+    </reloadableImage>
+
+
+    <!--游戏列表背景变暗-->
+    <image src="images/black_1px.png"  alpha="0" xOrigin="center" yOrigin="center" x="center" y="center" height="stretch" width="stretch" layer="2">
+        <onMenuEnter  menuIndex="1"><set duration=".3"><animate type="alpha" to="0.7"/></set></onMenuEnter>
+        <onMenuExit  menuIndex="1"><set duration=".3"><animate type="alpha" to="0"/></set></onMenuExit>
+    </image> 
+
+
+    <!--主菜单 模拟器width="192" index 0-->
+    <menu type="custom" mode="layout" imageType="device" orientation="horizontal" scrollTime=".24" scrollAcceleration=".04">
+        <itemDefaults xOrigin="center" yOrigin="center" x="center" y="center"  height="142" yOffset="-10" algorithm="easeinquadratic" layer="3"/>
+        <item xOffset="-240" alpha="0"/>
+        <item selected="true" alpha="1">
+            <onEnter>                  <set duration=".3"><animate type="alpha" to="1"/></set></onEnter>
+            <onMenuEnter menuIndex="0"><set duration=".3"><animate type="alpha" to="1"/></set></onMenuEnter>
+            <onMenuExit  menuIndex="0"><set duration=".3"><animate type="alpha" to="0"/></set></onMenuExit>
+        </item>
+        <item xOffset="240" alpha="0"/>
+    </menu>
+
+
+    <!-- 主菜单模拟器logo -->
+    <reloadableImage mode="layout" type="logo" width="172" height="40" xOrigin="center" yOrigin="top"  x="center" y="center" yOffset="50" layer="4">
+        <onMenuEnter      menuIndex="0"><set duration=".3"><animate type="alpha" to="1"/></set></onMenuEnter>
+        <onMenuExit       menuIndex="0"><set duration=".3"><animate type="alpha" to="0"/></set></onMenuExit>
+        <onMenuScroll     menuIndex="0"><set duration=".1"><animate type="alpha" to="0"/></set></onMenuScroll>
+        <onHighlightEnter menuIndex="0"><set duration="1"><animate type="alpha" to="1"/></set></onHighlightEnter>
+    </reloadableImage>
+
+
+    <!-- 游戏列表模拟器logo -->
+    <reloadableImage mode="systemlayout" type="logo" height="24" xOrigin="center" yOrigin="top" x="center" y="-24" textFallback="true" layer="5">
+          <onMenuEnter      menuIndex="1"><set duration=".3"><animate type="yOffset" to="24"/></set></onMenuEnter>
+          <onMenuExit       menuIndex="1"><set duration=".3"><animate type="yOffset" to="-24"/></set></onMenuExit>
+    </reloadableImage>
+
+
+    <!--游戏列表箭头-->
+    <image src="images/arrow.png" alpha="0" xOrigin="left" yOrigin="center" x="7" y="42" width="8" height="10" layer="6">
+        <onMenuEnter  menuIndex="1"><set duration=".1"><animate type="alpha" to="1"/></set></onMenuEnter>
+        <onMenuExit   menuIndex="1"><set duration=".1"><animate type="alpha" to="0"/></set></onMenuExit>
+        <onMenuScroll menuIndex="1"><set duration=".3"><animate type="xOffset" from="0" to="-5"/></set></onMenuScroll>
+        <onMenuScroll menuIndex="1"><set duration=".1"><animate type="nop"/></set></onMenuScroll>
+        <onMenuScroll menuIndex="1"><set duration=".3"><animate type="xOffset" from="-5" to="0"/></set></onMenuScroll>
+        <onMenuFastScroll menuIndex="1"><set duration=".1"><animate type="xOffset" from="0" to="-5"/></set></onMenuFastScroll>
+        <onMenuFastScroll menuIndex="1"><set duration=".1"><animate type="xOffset" from="-5" to="0"/></set></onMenuFastScroll>
+    </image>
+
+
+    <!-- 游戏列表(index 1) -->
+    <menu orientation="vertical" scrollTime=".24" scrollAcceleration=".04" y="0" width="240" height="240" algorithm="easeincircular">
+        <itemDefaults alpha="1" x="20" xOrigin="left" height="24" width="200" yOffset="12" fontColor="aaaaaa" layer="7">
+            <onMenuEnter menuIndex="1"><set duration=".3"><animate type="alpha" to="1"/></set></onMenuEnter>
+            <onMenuExit menuIndex="1"><set duration=".3"><animate type="alpha" to="0"/></set></onMenuExit>
+        </itemDefaults>
+        <item index="start" alpha="0"/>
+        <item index="0" selected="true" fontColor="12e260">
+            <onMenuEnter menuIndex="1"><set duration=".3"><animate type="alpha" to="1"/></set></onMenuEnter>
+            <onMenuExit menuIndex="1"><set duration=".3"><animate type="alpha" to="0"/></set></onMenuExit>
+        </item>
+        <item index="last" alpha="0"/>
+        <item index="end" alpha="0"/>
+    </menu>
+
+
+    <!--游戏列表索引-->
+    <reloadableText type="collectionIndexSize" alpha="0" x="20" y="10" xOrigin="left" yOrigin="top" layer="8" >
+        <onMenuEnter menuIndex="1"><set duration=".1"><animate type="alpha" to="1" algorithm="easeinquadratic"/></set></onMenuEnter>
+        <onMenuExit menuIndex="1"><set duration=".1"><animate type="alpha" to="0" algorithm="easeinquadratic"/></set></onMenuExit>
+    </reloadableText>
+
+
+    <!--电量-->
+    <battery reloadPeriod="3" fontColor="ffffff" alpha="0" x="right" xOrigin="right" xOffset="-5" y="top" yOrigin="center" yOffset="13" layer="9" >
+        <onEnter><set duration=".3"><animate type="alpha" to="1"/></set></onEnter>
+    </battery>    
+
+
+</layout>

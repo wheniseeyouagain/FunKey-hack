@@ -1,0 +1,11 @@
+<layout width="240" height="240" loadFontSize="12" fontSize="12" fontColor="FFFFFFF">
+
+
+    <text value="加载中..." alpha="1" x="center" y="center" xOrigin="center" yOrigin="center" layer="1">
+        <onExit><set duration=".3"><animate type="alpha" from="1" to="0" algorithm="easeinquadratic"/></set></onExit>
+    </text> 
+
+    <!-- Text shown when creating meta.db. This will only show once unless meta.db does not exsist -->
+
+
+ </layout>

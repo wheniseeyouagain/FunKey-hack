@@ -61,9 +61,9 @@ ScrollingList::ScrollingList( Configuration &c,
     , selectedOffsetIndex_( 0 )
     , scrollAcceleration_( 0 )
     , startScrollTime_( 0.500 )
-    , scrollDirectionForward_( false )
     , scrollPeriod_( 0 )
     , scrollAccelerationIdx_( 0 )
+    , scrollDirectionForward_( false )
     , config_( c )
     , scaleX_( scaleX )
     , scaleY_( scaleY )
@@ -518,6 +518,7 @@ void ScrollingList::update( float dt )
 
     if (components_.size( ) == 0 ) return;
     if (!items_ ) return;
+    if ( items_->size( ) == 0 ) return;
 
     for ( unsigned int i = 0; i < scrollPoints_->size( ); i++ )
     {
@@ -769,6 +770,7 @@ void ScrollingList::draw( unsigned int layer )
 {
 
     if ( components_.size(  ) == 0 ) return;
+    if ( !items_ || items_->size( ) == 0 ) return;
 
     for ( unsigned int i = 0; i < components_.size(  ); ++i )
     {

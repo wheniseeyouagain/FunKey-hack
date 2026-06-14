@@ -848,6 +848,16 @@ bool Page::popCollection()
     menuDepth_--;
     activeMenu_ = menus_[menuDepth_ - 1];
 
+    // Clear items in menus at higher depths to prevent use-after-free
+    // when the popped collection gets deleted
+    for(unsigned int d = menuDepth_; d < menus_.size(); d++)
+    {
+        for(std::vector<ScrollingList *>::iterator it = menus_[d].begin(); it != menus_[d].end(); it++)
+        {
+            (*it)->setItems(NULL);
+        }
+    }
+
     for(std::vector<Component *>::iterator it = LayerComponents.begin(); it != LayerComponents.end(); ++it)
     {
         (*it)->collectionName = info->collection->name;

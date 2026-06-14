@@ -27,7 +27,7 @@
 
 
     <!--游戏列表背景变暗-->
-    <image src="images/black_1px.png"  alpha="0" xOrigin="center" yOrigin="center" x="center" y="center" height="stretch" width="stretch" layer="2">
+    <image src="images/black_1px.png"  alpha="0" xOrigin="center" yOrigin="center" x="center" y="center" width="stretch" height="stretch" layer="2">
         <onMenuEnter  menuIndex="1"><set duration=".3"><animate type="alpha" to="0.7"/></set></onMenuEnter>
         <onMenuExit  menuIndex="1"><set duration=".3"><animate type="alpha" to="0"/></set></onMenuExit>
     </image> 
@@ -63,7 +63,7 @@
 
 
     <!--游戏列表箭头-->
-    <image src="images/arrow.png" alpha="0" xOrigin="left" yOrigin="center" x="7" y="42" width="8" height="10" layer="6">
+    <image src="images/arrow.png" alpha="0" xOrigin="left" yOrigin="center" x="7" y="40" width="8" height="10" layer="6">
         <onMenuEnter  menuIndex="1"><set duration=".1"><animate type="alpha" to="1"/></set></onMenuEnter>
         <onMenuExit   menuIndex="1"><set duration=".1"><animate type="alpha" to="0"/></set></onMenuExit>
         <onMenuScroll menuIndex="1"><set duration=".3"><animate type="xOffset" from="0" to="-5"/></set></onMenuScroll>
@@ -75,8 +75,8 @@
 
 
     <!-- 游戏列表(index 1) -->
-    <menu orientation="vertical" scrollTime=".24" scrollAcceleration=".04" y="0" width="240" height="240" algorithm="easeincircular">
-        <itemDefaults alpha="1" x="20" xOrigin="left" height="24" width="200" yOffset="12" fontColor="aaaaaa" layer="7">
+    <menu orientation="vertical" scrollTime=".21" scrollAcceleration=".02" width="stretch" height="220" yOrigin="top" y="14" algorithm="easeincircular">
+        <itemDefaults alpha="1" width="200" height="20" xOrigin="left" x="20" fontColor="aaaaaa" layer="7">
             <onMenuEnter menuIndex="1"><set duration=".3"><animate type="alpha" to="1"/></set></onMenuEnter>
             <onMenuExit menuIndex="1"><set duration=".3"><animate type="alpha" to="0"/></set></onMenuExit>
         </itemDefaults>
@@ -86,7 +86,7 @@
             <onMenuExit menuIndex="1"><set duration=".3"><animate type="alpha" to="0"/></set></onMenuExit>
         </item>
         <item index="last" alpha="0"/>
-        <item index="end" alpha="0"/>
+        <!-- <item index="end" alpha="0"/> -->
     </menu>
 
 
@@ -97,8 +97,15 @@
     </reloadableText>
 
 
+    <!--帮助-->
+    <image src="images/help.png" alpha="1" xOrigin="left" yOrigin="bottom" x="20" y="250" layer="9">
+        <onMenuEnter  menuIndex="1"><set duration=".3"><animate type="yOffset" to="-20"/></set></onMenuEnter>
+        <onMenuExit   menuIndex="1"><set duration=".3"><animate type="yOffset" to="10"/></set></onMenuExit>
+    </image>
+
+
     <!--电量-->
-    <battery reloadPeriod="3" fontColor="ffffff" alpha="0" x="right" xOrigin="right" xOffset="-5" y="top" yOrigin="center" yOffset="13" layer="9" >
+    <battery reloadPeriod="3" fontColor="ffffff" alpha="0" xOrigin="right" yOrigin="center" x="right" y="top" xOffset="-15" yOffset="15" layer="10">
         <onEnter><set duration=".3"><animate type="alpha" to="1"/></set></onEnter>
     </battery>    
 

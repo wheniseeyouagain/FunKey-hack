@@ -76,6 +76,7 @@ int MenuMode::stop_menu_loop = 0;
 
 SDL_Color MenuMode::text_color = {MENU_TEXT_COLOR_R, MENU_TEXT_COLOR_G, MENU_TEXT_COLOR_B};
 SDL_Color MenuMode::highlight_color = {MENU_SEL_COLOR_R, MENU_SEL_COLOR_G, MENU_SEL_COLOR_B};
+static SDL_Color disabled_color = {102, 102, 102};
 
 int MenuMode::volume_percentage = 0;
 int MenuMode::brightness_percentage = 0;
@@ -272,7 +273,7 @@ int MenuMode::launchResumeMenu( )
 				SDL_Surface *sel = TTF_RenderText_Blended(menu_title_font,
 					selected ? ">" : " ", highlight_color);
 				if(sel){
-					SDL_Rect pos = {6, y - sel->h / 2};
+					SDL_Rect pos = {6, (Sint16)(y - sel->h / 2)};
 					SDL_BlitSurface(sel, NULL, virtual_hw_screen, &pos);
 					SDL_FreeSurface(sel);
 				}
@@ -282,7 +283,7 @@ int MenuMode::launchResumeMenu( )
 				SDL_Surface *txt = TTF_RenderText_Blended(menu_title_font,
 					options[i], col);
 				if(txt){
-					SDL_Rect pos = {20, y - txt->h / 2};
+					SDL_Rect pos = {20, (Sint16)(y - txt->h / 2)};
 					SDL_BlitSurface(txt, NULL, virtual_hw_screen, &pos);
 					SDL_FreeSurface(txt);
 				}
@@ -439,12 +440,20 @@ void MenuMode::draw_menu_item(SDL_Surface *surface, int idx, int y, bool selecte
 			sprintf(text_tmp, "USB  %s?", usb_sharing ? "EJECT" : "MOUNT");
 		}
 		else{
+			if(!usb_data_connected){
+				color = disabled_color;
+			}
 			sprintf(text_tmp, "USB  %s", usb_sharing ? "EJECT" : "MOUNT");
 		}
 		break;
 	case MENU_TYPE_THEME:
 		curLayoutName = (char*)Utils::getFileName( (config->layouts_.at(indexChooseLayout)).first ).c_str();
-		sprintf(text_tmp, "THEME  %s", curLayoutName);
+		if(menu_confirmation && selected){
+			sprintf(text_tmp, "SET  %s?", curLayoutName);
+		}
+		else{
+			sprintf(text_tmp, "THEME  %s", curLayoutName);
+		}
 		break;
 
 	case MENU_TYPE_POWERDOWN:

@@ -134,6 +134,7 @@ private:
     AttractMode        attract_;
     bool               menuMode_;
     bool               mustRender_;
+    bool               launchShowResumeMenu_;
 
     std::map<std::string, unsigned int> lastMenuOffsets_;
     std::map<std::string, std::string>  lastMenuPlaylists_;

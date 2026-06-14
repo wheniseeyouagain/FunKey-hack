@@ -92,6 +92,7 @@ RetroFE::RetroFE( Configuration &c )
 {
     menuMode_ = false;
     mustRender_ = true;
+    launchShowResumeMenu_ = false;
 }
 
 
@@ -783,9 +784,9 @@ void RetroFE::run( )
 
         // Launching game; show Quick Resume Menu first (before enter animation)
         case RETROFE_LAUNCH_ENTER:
-            {
-                /* Always show Quick Resume Menu — game list is still on screen
-                   so background capture shows the full game list. */
+            if (launchShowResumeMenu_) {
+                /* START button (S key) — show Quick Resume Menu */
+                launchShowResumeMenu_ = false;
                 int resumeChoice = MenuMode::launchResumeMenu();
                 if (resumeChoice == RESUME_CANCELLED) {
                     input_.resetStates( );
@@ -796,6 +797,9 @@ void RetroFE::run( )
 
                 setenv("INSTANT_PLAY_RESUME",
                        resumeChoice == RESUME_GAME_CHOICE ? "1" : "0", 1);
+            } else {
+                /* A button — launch directly (resume if autosave exists) */
+                setenv("INSTANT_PLAY_RESUME", "1", 1);
             }
             /* Launch directly — skip enterGame/exitGame animation to avoid
                white flash. Screen will go black when launchEnter frees
@@ -1342,11 +1346,23 @@ RetroFE::RETROFE_STATE RetroFE::processUserInput( Page *page )
                 page->letterScroll(Page::ScrollDirectionForward);
                 state = RETROFE_MENUJUMP_REQUEST;
             }
+            /* START button (S key / favPlaylist) — on a selected game, show Quick Resume Menu */
             if ( input_.newKeyPressed(UserInput::KeyCodeFavPlaylist) )
             {
-                attract_.reset( );
-                page->favPlaylist( );
-                state = RETROFE_PLAYLIST_REQUEST;
+                nextPageItem_ = page->getSelectedItem( );
+                if (nextPageItem_ && nextPageItem_->leaf && !menuMode_)
+                {
+                    attract_.reset( );
+                    launchShowResumeMenu_ = true;
+                    state = RETROFE_LAUNCH_ENTER;
+                }
+                else
+                {
+                    /* Non-game item: fall through to original favPlaylist behavior */
+                    attract_.reset( );
+                    page->favPlaylist( );
+                    state = RETROFE_PLAYLIST_REQUEST;
+                }
             }
             if ( input_.newKeyPressed(UserInput::KeyCodeNextPlaylist) )
             {
@@ -1360,6 +1376,7 @@ RetroFE::RETROFE_STATE RetroFE::processUserInput( Page *page )
                 page->prevPlaylist( );
                 state = RETROFE_PLAYLIST_REQUEST;
             }
+
             if ( input_.newKeyPressed(UserInput::KeyCodeRemovePlaylist) )
             {
                 attract_.reset( );
@@ -1400,6 +1417,8 @@ RetroFE::RETROFE_STATE RetroFE::processUserInput( Page *page )
                     }
                     else
                     {
+                        /* A button → launch directly (auto-resume if autosave exists) */
+                        launchShowResumeMenu_ = false;
                         state = RETROFE_LAUNCH_ENTER;
                     }
                 }

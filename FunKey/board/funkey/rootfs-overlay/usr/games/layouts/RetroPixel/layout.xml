@@ -51,7 +51,7 @@
         <onMenuEnter      menuIndex="0"><set duration=".3"><animate type="alpha" to="1"/></set></onMenuEnter>
         <onMenuExit       menuIndex="0"><set duration=".3"><animate type="alpha" to="0"/></set></onMenuExit>
         <onMenuScroll     menuIndex="0"><set duration=".1"><animate type="alpha" to="0"/></set></onMenuScroll>
-        <onHighlightEnter menuIndex="0"><set duration="1"><animate type="alpha" to="1"/></set></onHighlightEnter>
+        <onHighlightEnter menuIndex="0"><set duration=".8"><animate type="alpha" to="1"/></set></onHighlightEnter>
     </reloadableImage>
 
 

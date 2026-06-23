@@ -203,6 +203,7 @@ static struct attribute *axp20x_attributes[] = {
 	NULL,
 };
 
+
 static const struct attribute_group axp20x_attribute_group = {
 	.attrs = axp20x_attributes,
 };

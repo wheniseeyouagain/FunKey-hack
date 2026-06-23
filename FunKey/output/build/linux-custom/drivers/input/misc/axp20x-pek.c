@@ -42,6 +42,7 @@ struct axp20x_pek {
 	struct axp20x_info *info;
 	int irq_dbr;
 	int irq_dbf;
+	int irq_noe;		/* N_OE power-off interrupt */
 };
 
 struct axp20x_time {
@@ -229,59 +230,45 @@ static irqreturn_t axp20x_pek_irq(int irq, void *pwr)
 	return IRQ_HANDLED;
 }
 
-static int axp20x_pek_probe_input_device(struct axp20x_pek *axp20x_pek,					 struct platform_device *pdev)
+/* Handler for N_OE shutdown interrupt. */
+static irqreturn_t axp20x_noe_irq(int irq, void *pwr)
 {
-	struct axp20x_dev *axp20x = axp20x_pek->axp20x;
-	struct input_dev *idev;
-	int error;
+	struct input_dev *idev = pwr;
 
-	axp20x_pek->irq_dbr = platform_get_irq_byname(pdev, "PEK_DBR");
-	if (axp20x_pek->irq_dbr < 0) {
-		dev_err(&pdev->dev, "No IRQ for PEK_DBR, error=%d\n",
-				axp20x_pek->irq_dbr);
-		return axp20x_pek->irq_dbr;
+	input_report_key(idev, KEY_F1, 1);
+	input_sync(idev);
+	input_report_key(idev, KEY_F1, 0);
+	input_sync(idev);
+
+	return IRQ_HANDLED;
+}
+
+	/* Get and request the N_OE shutdown interrupt */
+	axp20x_pek->irq_noe = regmap_irq_get_virq(axp20x->regmap_irqc,
+						  AXP20X_IRQ_N_OE_PWR_OFF);
+	if (axp20x_pek->irq_noe < 0) {
+		dev_info(&pdev->dev, "N_OE IRQ not available, skipping\n");
+	} else {
+		error = devm_request_any_context_irq(&pdev->dev,
+						     axp20x_pek->irq_noe,
+						     axp20x_noe_irq, 0,
+						     "axp20x-noe", idev);
+		if (error < 0)
+			dev_err(&pdev->dev, "Failed to request N_OE IRQ: %d\n",
+				error);
+		else
+			dev_info(&pdev->dev, "N_OE interrupt registered\n");
 	}
-	axp20x_pek->irq_dbr = regmap_irq_get_virq(axp20x->regmap_irqc,
-						  axp20x_pek->irq_dbr);
 
-	axp20x_pek->irq_dbf = platform_get_irq_byname(pdev, "PEK_DBF");
-	if (axp20x_pek->irq_dbf < 0) {
-		dev_err(&pdev->dev, "No IRQ for PEK_DBF, error=%d\n",
-				axp20x_pek->irq_dbf);
-		return axp20x_pek->irq_dbf;
-	}
-	axp20x_pek->irq_dbf = regmap_irq_get_virq(axp20x->regmap_irqc,
-						  axp20x_pek->irq_dbf);
-
-	axp20x_pek->input = devm_input_allocate_device(&pdev->dev);
-	if (!axp20x_pek->input)
-		return -ENOMEM;
-
-	idev = axp20x_pek->input;
-
-	idev->name = "axp20x-pek";
-	idev->phys = "m1kbd/input2";
-	idev->dev.parent = &pdev->dev;
-
-	input_set_capability(idev, EV_KEY, KEY_Q);
-
-	input_set_drvdata(idev, axp20x_pek);
-
-	error = devm_request_any_context_irq(&pdev->dev, axp20x_pek->irq_dbr,
-					     axp20x_pek_irq, 0,
-					     "axp20x-pek-dbr", idev);
-	if (error < 0) {
-		dev_err(&pdev->dev, "Failed to request dbr IRQ#%d: %d\n",
-			axp20x_pek->irq_dbr, error);
+	error = input_register_device(idev);
+	if (error) {
+		dev_err(&pdev->dev, "Can't register input device: %d\n",
+			error);
 		return error;
 	}
 
-	error = devm_request_any_context_irq(&pdev->dev, axp20x_pek->irq_dbf,
-					  axp20x_pek_irq, 0,
-					  "axp20x-pek-dbf", idev);
-	if (error < 0) {
-		dev_err(&pdev->dev, "Failed to request dbf IRQ#%d: %d\n",
-			axp20x_pek->irq_dbf, error);
-		return error;
-	}
+	if (axp20x_pek->axp20x->variant == AXP288_ID)
+		enable_irq_wake(axp20x_pek->irq_dbr);
 
+	return 0;
+}

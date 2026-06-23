@@ -28,8 +28,10 @@ FunKey/output/build/fkgpiod-fkgpiod-FunKey-1.0.1/*
 !FunKey/output/build/fkgpiod-fkgpiod-FunKey-1.0.1/*.h
 !FunKey/output/build/fkgpiod-fkgpiod-FunKey-1.0.1/*.conf
 
-# === linux-custom：放行特定文件 ===
-!FunKey/output/build/linux-custom/**
+# === linux-custom 内核源码：只跟踪修改过的文件 ===
+!FunKey/output/build/linux-custom/
+FunKey/output/build/linux-custom/*
+!FunKey/output/build/linux-custom/drivers/
 
 # 全局排除特定文件类型
 FunKey/output/**/*.o

@@ -50,8 +50,6 @@ cancel_sched_powerdown() {
 # Relocate HOME into the r/w partition
 export HOME=/mnt/FunKey
 mkdir -p "${HOME}"
-export GMENU2X_HOME="$HOME/.gmenu2x"
-mkdir -p "${GMENU2X_HOME}"
 export RETROFE_HOME="$HOME/.retrofe"
 mkdir -p "${RETROFE_HOME}"
 mkdir -p "${RETROFE_HOME}/layouts"

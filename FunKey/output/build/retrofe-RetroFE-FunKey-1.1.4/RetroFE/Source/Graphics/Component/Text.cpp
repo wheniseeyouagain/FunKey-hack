@@ -111,22 +111,19 @@ void Text::draw( )
         Font::GlyphInfo glyph;
         if ( font->getRect( codePoints[i], glyph ) )
         {
-            SDL_Rect charRect = glyph.rect;
-            //charRect.w  = static_cast<int>( glyph.advance );
-            charRect.w  = static_cast<int>( glyph.rect.w?glyph.rect.w:glyph.advance );
 
             if ( glyph.minX < 0 )
             {
                 imageWidth += glyph.minX;
             }
 
-            if ( (imageWidth + charRect.w)*scale > imageMaxWidth )
+            if ( (imageWidth + glyph.advance)*scale > imageMaxWidth )
             {
                 break;
             }
 
             textIndexMax = i;
-            imageWidth  += charRect.w;
+            imageWidth  += glyph.advance;
 
             /*printf("textData_[%d]=%c, glyph.advance= %f - %d\n", i, textData_[i], glyph.advance, glyph.advance);
             printf("imageWidth=%f \n", imageWidth);*/
@@ -190,7 +187,7 @@ void Text::draw( )
 
             SDL::renderCopy( t, baseViewInfo.Alpha, &charRect, &rect, baseViewInfo );
 
-            rect.x += rect.w;
+            rect.x += static_cast<int>(glyph.advance * scale);
         }
     }
 }

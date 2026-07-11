@@ -182,9 +182,6 @@ index 34e440d..0000000 100755
 @@
  Font::Font(std::string fontPath, int fontSize, SDL_Color color)
      : texture(NULL)
-     , fontPath_(fontPath)
-     , fontSize_(fontSize)
-     , color_(color)
 +    , font_(NULL)
 +    , fallbackFont_(NULL)
 +    , atlasWidth_(0)
@@ -192,6 +189,9 @@ index 34e440d..0000000 100755
 +    , atlasX_(0)
 +    , atlasY_(0)
 +    , atlasRowHeight_(0)
+     , fontPath_(fontPath)
+     , fontSize_(fontSize)
+     , color_(color)
  {
  }
 @@
@@ -204,6 +204,8 @@ index 34e440d..0000000 100755
          GlyphInfoBuild *info = it->second;
  
          glyph = info->glyph;
++        if (charCode > 127)
++            glyph.advance += 1;
  
          return true;
      }
@@ -214,6 +216,8 @@ index 34e440d..0000000 100755
 +        if (it != atlas.end())
 +        {
 +            glyph = it->second->glyph;
++            if (charCode > 127)
++                glyph.advance += 1;
 +            return true;
 +        }
 +    }
@@ -272,10 +276,10 @@ index 34e440d..0000000 100755
 +        }
 +    }
  
-     int x = 0;
-     int y = 0;
-     int atlasHeight = 0;
-     int atlasWidth = 0;
+-    int x = 0;
+-    int y = 0;
+-    int atlasHeight = 0;
+-    int atlasWidth = 0;
 +    atlasWidth_ = 1024;
 +    atlasHeight_ = 1024;
 +    atlasX_ = 0;
@@ -323,8 +327,6 @@ index 34e440d..0000000 100755
 -
 -    atlasWidth = (atlasWidth >= x) ? atlasWidth : x;
 -    atlasHeight += y;
-+    atlasWidth = atlasWidth_;
-+    atlasHeight = atlasHeight_;
 @@
 -    texture = SDL_CreateRGBSurface(0, atlasWidth, atlasHeight, 32, rmask, gmask, bmask, amask);
 +    texture = SDL_CreateRGBSurface(0, atlasWidth_, atlasHeight_, 32, rmask, gmask, bmask, amask);
@@ -517,11 +519,12 @@ index 47e34a2..0000000 100755
 -        if ( font->getRect( textData_[i], glyph ) )
 +        if ( font->getRect( codePoints[i], glyph ) )
          {
-             SDL_Rect charRect = glyph.rect;
+-            SDL_Rect charRect = glyph.rect;
 @@
 -            textIndexMax = i;
 +            textIndexMax = i;
-             imageWidth  += charRect.w;
+-            imageWidth  += charRect.w;
++            imageWidth  += glyph.advance;
 @@
 -    for ( unsigned int i = 0; i <= textIndexMax; ++i )
 +    for ( unsigned int i = 0; i <= textIndexMax; ++i )
@@ -535,7 +538,15 @@ index 47e34a2..0000000 100755
              SDL_Rect charRect = glyph.rect;
              float h = static_cast<float>( charRect.h * scale );
              float w = static_cast<float>( (charRect.w?charRect.w:glyph.advance) * scale );
-diff --git a/RetroFE/Source/Graphics/Component/ReloadableText.cpp b/RetroFE/Source/Graphics/Component/ReloadableText.cpp
++@@
++            SDL::renderCopy( t, baseViewInfo.Alpha, &charRect, &rect, baseViewInfo );
+ 
+-            rect.x += rect.w;
++            rect.x += static_cast<int>(glyph.advance * scale);
+         }
+     }
+ }
+ diff --git a/RetroFE/Source/Graphics/Component/ReloadableText.cpp b/RetroFE/Source/Graphics/Component/ReloadableText.cpp
 index 2d1ba6f..0000000 100755
 --- a/RetroFE/Source/Graphics/Component/ReloadableText.cpp
 +++ b/RetroFE/Source/Graphics/Component/ReloadableText.cpp

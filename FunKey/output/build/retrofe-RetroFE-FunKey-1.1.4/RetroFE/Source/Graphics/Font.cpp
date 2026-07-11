@@ -25,9 +25,6 @@
 
 Font::Font(std::string fontPath, int fontSize, SDL_Color color)
     : texture(NULL)
-    , fontPath_(fontPath)
-    , fontSize_(fontSize)
-    , color_(color)
     , font_(NULL)
     , fallbackFont_(NULL)
     , atlasWidth_(0)
@@ -35,6 +32,9 @@ Font::Font(std::string fontPath, int fontSize, SDL_Color color)
     , atlasX_(0)
     , atlasY_(0)
     , atlasRowHeight_(0)
+    , fontPath_(fontPath)
+    , fontSize_(fontSize)
+    , color_(color)
     , initialized_(false)
 {
 }
@@ -66,6 +66,8 @@ bool Font::getRect(unsigned int charCode, GlyphInfo &glyph)
         GlyphInfoBuild *info = it->second;
 
         glyph = info->glyph;
+        if (charCode > 127)
+            glyph.advance += 1;
 
         return true;
     }
@@ -76,6 +78,8 @@ bool Font::getRect(unsigned int charCode, GlyphInfo &glyph)
         if (it != atlas.end())
         {
             glyph = it->second->glyph;
+            if (charCode > 127)
+                glyph.advance += 1;
             return true;
         }
     }
@@ -128,10 +132,6 @@ bool Font::initialize()
         }
     }
 
-    int x = 0;
-    int y = 0;
-    int atlasHeight = 0;
-    int atlasWidth = 0;
     atlasWidth_ = 1024;
     atlasHeight_ = 1024;
     atlasX_ = 0;
@@ -166,9 +166,6 @@ bool Font::initialize()
     {
         loadGlyph(i);
     }
-
-    atlasWidth = atlasWidth_;
-    atlasHeight = atlasHeight_;
 
     initialized_ = true;
     return true;
@@ -322,5 +319,3 @@ void Font::deInitialize()
 
     initialized_ = false;
 }
-
-

@@ -47,23 +47,6 @@ do_postinst()
     # Copy OPKs
     cp -r ${root_mount}/usr/local/share/OPKs/* /mnt
 
-    # Copy freeware games and other necessary mnt files
-    unzip -q -n ${root_mount}/usr/local/share/freeware_games.zip -d /mnt/
-    unzip -q -n ${root_mount}/usr/local/share/funkey_files.zip -d /mnt/
-
-    # Remove previous OPKs for default emulators
-    rm /mnt/Emulators/gb_gbc_gnuboy_funkey-s.opk
-    rm /mnt/Emulators/gba_gpsp_funkey-s.opk
-    rm /mnt/Emulators/lynx_mednafen_funkey-s.opk
-    rm /mnt/Emulators/megadrive_picodrive_funkey-s.opk
-    rm /mnt/Emulators/nes_fceux_funkey-s.opk
-    rm /mnt/Emulators/ngp_mednafen_funkey-s.opk
-    rm /mnt/Emulators/pce_mednafen_funkey-s.opk
-    rm /mnt/Emulators/ps1_pcsx_funkey-s.opk
-    rm /mnt/Emulators/snes_pocketsnes_funkey-s.opk
-    rm /mnt/Emulators/wonderswan_mednafen_funkey-s.opk
-    rm /mnt/Applications/commander-funkey-s.opk
-
     # Unmount Rootfs
     umount ${root_mount}
     if [ $? -ne 0 ]; then

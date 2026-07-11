@@ -95,10 +95,6 @@ bool axp209_init(void)
         FK_ERROR("Cannot intiialize interrupt bank 4 for AXP209\n");
     }
 
-    /* Set charging current to 800mA */
-    if (i2c_smbus_write_byte_data(fd_axp209, AXP209_REG_CHARGE_CURRENT, 0xC5) < 0) {
-        FK_ERROR("Cannot intiialize charging current for AXP209\n");
-    }
     return true;
 }
 

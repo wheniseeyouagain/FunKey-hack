@@ -67,7 +67,7 @@
 
 	bat: battery {
 		compatible = "simple-battery";
-		constant-charge-current-max-microamp = <400000>;
+		constant-charge-current-max-microamp = <800000>;
 	};
 
 	gpio_keys {

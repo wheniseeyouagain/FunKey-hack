@@ -6,7 +6,6 @@
 ./Game Boy/system_artwork/system.svg
 ./NES/system_artwork/system2.svg
 ./NES/system_artwork/system.svg
-./Atari lynx/system_artwork/system.svg
 ./Sega Genesis/system_artwork/system.svg
 ./SNES/system_artwork/system.svg
 ./WonderSwan/system_artwork/system.svg

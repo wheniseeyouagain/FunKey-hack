@@ -4,7 +4,6 @@
 ./PS1/system_artwork/device.png
 ./Game Boy/system_artwork/device.png
 ./NES/system_artwork/device.png
-./Atari lynx/system_artwork/device.png
 ./Sega Genesis/system_artwork/device.png
 ./SNES/system_artwork/device.png
 ./WonderSwan/system_artwork/device.png

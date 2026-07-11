@@ -32,21 +32,21 @@
 #define MENU_ITEM_HEIGHT            14      /* row height (pixels) */
 #define MENU_ITEM_START_Y           40      /* first row Y */
 
-#define MENU_FONT_NAME_TITLE        "/usr/games/menu_resources/prstart.ttf"
+#define MENU_FONT_NAME_TITLE        "/usr/games/menu_resources/picoarch.ttf"
 #define MENU_FONT_SIZE_TITLE        8      /* main item font */
-#define MENU_FONT_NAME_INFO         "/usr/games/menu_resources/prstart.ttf"
+#define MENU_FONT_NAME_INFO         "/usr/games/menu_resources/picoarch.ttf"
 #define MENU_FONT_SIZE_INFO         8      /* secondary font */
-#define MENU_FONT_NAME_SMALL_INFO   "/usr/games/menu_resources/prstart.ttf"
+#define MENU_FONT_NAME_SMALL_INFO   "/usr/games/menu_resources/picoarch.ttf"
 #define MENU_FONT_SIZE_SMALL_INFO   8       /* small font */
 
 #define MENU_TEXT_COLOR_R           255
 #define MENU_TEXT_COLOR_G           255
 #define MENU_TEXT_COLOR_B           255
-#define MENU_SEL_COLOR_R            255
-#define MENU_SEL_COLOR_G            255
-#define MENU_SEL_COLOR_B            128       /* yellow-tinted white for selection */
+#define MENU_SEL_COLOR_R            18
+#define MENU_SEL_COLOR_G            226
+#define MENU_SEL_COLOR_B            96       /* yellow-tinted white for selection */
 
-#define MENU_OVERLAY_ALPHA          240       /* dim level (0-255) */
+#define MENU_OVERLAY_ALPHA          204       /* dim level (0-255) */
 
 /* progress bar helpers (retained for potential future use) */
 #define WHITE_MAIN_R                236

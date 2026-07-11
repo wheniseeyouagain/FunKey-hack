@@ -161,6 +161,26 @@ void text_out16(int x, int y, const char *texto, ...)
 	text_out16_(x,y,buffer,menu_text_color);
 }
 
+void text_out16_color(int x, int y, int color, const char *texto, ...)
+{
+	va_list args;
+	char    buffer[256];
+	int     maxw = (g_menuscreen_w - x) / me_mfont_w;
+
+	if (maxw < 0)
+		return;
+
+	va_start(args, texto);
+	vsnprintf(buffer, sizeof(buffer), texto, args);
+	va_end(args);
+
+	if (maxw > sizeof(buffer) - 1)
+		maxw = sizeof(buffer) - 1;
+	buffer[maxw] = 0;
+
+	text_out16_(x,y,buffer,color);
+}
+
 /* draws in 6x8 font, might multiply size by integer */
 static void smalltext_out16_(int x, int y, const char *texto, int color)
 {
@@ -218,22 +238,7 @@ static void smalltext_out16(int x, int y, const char *texto, int color)
 
 static void menu_draw_selection(int x, int y, int w)
 {
-	int i, h;
-	unsigned short *dst, *dest;
-
 	text_out16_(x, y, (void *)1, (menu_sel_color < 0) ? menu_text_color : menu_sel_color);
-
-	if (menu_sel_color < 0) return; // no selection hilight
-
-	if (y > 0) y--;
-	dest = (unsigned short *)g_menuscreen_ptr + x + y * g_menuscreen_pp + me_mfont_w * 2 - 2;
-	for (h = me_mfont_h + 1; h > 0; h--)
-	{
-		dst = dest;
-		for (i = w - (me_mfont_w * 2 - 2); i > 0; i--)
-			*dst++ = menu_sel_color;
-		dest += g_menuscreen_pp;
-	}
 }
 
 static int parse_hex_color(char *buff)
@@ -602,10 +607,12 @@ static void me_draw(const menu_entry *entries, int sel, void (*draw_more)(void))
 	for (ent = entries; ent->name; ent++)
 	{
 		const char **names;
-		int len, leftname_end = 0;
+		int len, leftname_end = 0, color;
 
 		if (!ent->enabled)
 			continue;
+
+		color = (ent == ent_sel && menu_sel_color >= 0) ? menu_sel_color : menu_text_color;
 
 		name = ent->name;
 		if (strlen(name) == 0) {
@@ -613,7 +620,7 @@ static void me_draw(const menu_entry *entries, int sel, void (*draw_more)(void))
 				name = ent->generate_name(ent->id, &offs);
 		}
 		if (name != NULL) {
-			text_out16(x, y, name);
+			text_out16_color(x, y, color, name);
 			leftname_end = x + (strlen(name) + 1) * me_mfont_w;
 		}
 
@@ -621,10 +628,10 @@ static void me_draw(const menu_entry *entries, int sel, void (*draw_more)(void))
 		case MB_NONE:
 			break;
 		case MB_OPT_ONOFF:
-			text_out16(x + col2_offs, y, me_read_onoff(ent) ? "ON" : "OFF");
+			text_out16_color(x + col2_offs, y, color, me_read_onoff(ent) ? "ON" : "OFF");
 			break;
 		case MB_OPT_RANGE:
-			text_out16(x + col2_offs, y, "%i", *(int *)ent->var);
+			text_out16_color(x + col2_offs, y, color, "%i", *(int *)ent->var);
 			break;
 		case MB_OPT_CUSTOM:
 		case MB_OPT_CUSTONOFF:
@@ -634,7 +641,7 @@ static void me_draw(const menu_entry *entries, int sel, void (*draw_more)(void))
 			if (ent->generate_name)
 				name = ent->generate_name(ent->id, &offs);
 			if (name != NULL)
-				text_out16(x + col2_offs + offs * me_mfont_w, y, "%s", name);
+				text_out16_color(x + col2_offs + offs * me_mfont_w, y, color, "%s", name);
 			break;
 		case MB_OPT_ENUM:
 			names = (const char **)ent->data;
@@ -646,7 +653,7 @@ static void me_draw(const menu_entry *entries, int sel, void (*draw_more)(void))
 				if (offs < leftname_end)
 					offs = leftname_end;
 				if (i == *(unsigned char *)ent->var) {
-					text_out16(offs, y, "%s", names[i]);
+					text_out16_color(offs, y, color, "%s", names[i]);
 					break;
 				}
 			}
@@ -1550,4 +1557,3 @@ finish:
 		in_set_config_int(i, IN_CFG_ALLOW_UNBOUND_MOD_KEYS, allow_unbound_mods[i]);
 	}
 }
-

@@ -1,0 +1,2 @@
+text_color=ffffff
+selection_color=12e260

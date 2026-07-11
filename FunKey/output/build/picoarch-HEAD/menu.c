@@ -217,9 +217,23 @@ static const char *mgn_brightness(int id, int *offs)
 }
 #endif
 
+// 菜单背景，alpha值0~255，越小越暗
 static void draw_src_bg(void) {
-	memcpy(g_menubg_ptr, g_menubg_src_ptr, g_menubg_src_h * g_menubg_src_pp * sizeof(uint16_t));
-	menu_darken_bg(g_menubg_ptr, g_menubg_src_ptr, g_menubg_src_h * g_menubg_src_pp, 0);
+	uint16_t *dst = (uint16_t *)g_menubg_ptr;
+	uint16_t *src = (uint16_t *)g_menubg_src_ptr;
+	int pixels = g_menubg_src_h * g_menubg_src_pp;
+	int alpha = 51;
+
+	while (pixels--) {
+		uint16_t p = *src++;
+		int r = (p >> 11) & 0x1f;
+		int g = (p >> 5) & 0x3f;
+		int b = p & 0x1f;
+		r = (r * alpha) >> 8;
+		g = (g * alpha) >> 8;
+		b = (b * alpha) >> 8;
+		*dst++ = (r << 11) | (g << 5) | b;
+	}
 }
 
 static int mh_set_core(int id, int keys) {

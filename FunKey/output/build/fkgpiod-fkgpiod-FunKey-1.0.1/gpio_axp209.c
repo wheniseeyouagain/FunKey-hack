@@ -74,20 +74,30 @@ bool axp209_init(void)
         }
     }
 
-    /* Set PEK Long press delay to 2.5s */
-    if (i2c_smbus_write_byte_data(fd_axp209, AXP209_REG_PEK_PARAMS, 0x9F) < 0) {
-        FK_ERROR("Cannot set AXP209 PEK Long press delay to 2.5s\n");
+    /* Set PEK Long press delay to 4s */
+    if (i2c_smbus_write_byte_data(fd_axp209, AXP209_REG_PEK_PARAMS, 0x9C) < 0) {
+        FK_ERROR("Cannot set AXP209 PEK Long press delay to 4s\n");
     }
 
-    /* Set N_OE Shutdown delay to 3s*/
-    if (i2c_smbus_write_byte_data(fd_axp209, AXP209_REG_32H, 0x47) < 0) {
-        FK_ERROR("Cannot set AXP209 N_OE Shutdown delay to 3s\n");
+    /* Set N_OE Shutdown delay to 2s*/
+    if (i2c_smbus_write_byte_data(fd_axp209, AXP209_REG_32H, 0x46) < 0) {
+        FK_ERROR("Cannot set AXP209 N_OE Shutdown delay to 2s\n");
     }
 
     /* Enable only chosen interrupts (PEK short and long presses)*/
     if (i2c_smbus_write_byte_data(fd_axp209, AXP209_INTERRUPT_BANK_3_ENABLE,
         0x03) < 0) {
         FK_ERROR("Cannot intiialize interrupt bank 3 for AXP209\n");
+    }
+
+    if (i2c_smbus_write_byte_data(fd_axp209, AXP209_INTERRUPT_BANK_4_ENABLE,
+        0x41) < 0) {
+        FK_ERROR("Cannot intiialize interrupt bank 4 for AXP209\n");
+    }
+
+    /* Set charging current to 800mA */
+    if (i2c_smbus_write_byte_data(fd_axp209, AXP209_REG_CHARGE_CURRENT, 0xC5) < 0) {
+        FK_ERROR("Cannot intiialize charging current for AXP209\n");
     }
     return true;
 }
@@ -101,21 +111,20 @@ bool axp209_deinit(void)
     return true;
 }
 
-/* Read the AXP209 PMIC chip interrupt register bank 3 */
-int axp209_read_interrupt_bank_3(void)
+/* Read the AXP209 PMIC chip interrupt register bank 4
+ * (N_OE PWR_ON/PWR_OFF are in this bank).  The status bit
+ * is latched by the AXP209 hardware — this function returns
+ * it without clearing it here (the kernel clears it during
+ * interrupt processing). */
+int axp209_read_interrupt_bank_4(void)
 {
-  int value, result;
+    int value;
 
-    value = i2c_smbus_read_byte_data(fd_axp209, AXP209_INTERRUPT_BANK_3_STATUS);
-    if (value  < 0) {
+    value = i2c_smbus_read_byte_data(fd_axp209, AXP209_INTERRUPT_BANK_4_STATUS);
+    if (value < 0) {
+        FK_ERROR("Failed to read interrupt bank 4 status: %d\n", value);
         return value;
     }
-
-    /* Clear the interrupts */
-    result = i2c_smbus_write_byte_data(fd_axp209, AXP209_INTERRUPT_BANK_3_STATUS, 0xFF);
-    if (result < 0) {
-        return result;
-    }
-    FK_DEBUG("READ AXP209_INTERRUPT_BANK_3_STATUS: 0x%02X\n", value);
+    FK_DEBUG("READ AXP209_INTERRUPT_BANK_4_STATUS: 0x%02X\n", value);
     return value & 0xFF;
 }

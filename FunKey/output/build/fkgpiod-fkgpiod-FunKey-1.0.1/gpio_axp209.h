@@ -35,6 +35,7 @@
 
 /* Chip register adresses */
 #define AXP209_REG_32H                          0x32
+#define AXP209_REG_CHARGE_CURRENT               0x33
 #define AXP209_REG_PEK_PARAMS                   0x36
 #define AXP209_INTERRUPT_BANK_1_ENABLE          0x40
 #define AXP209_INTERRUPT_BANK_1_STATUS          0x48
@@ -50,9 +51,11 @@
 /* Masks */
 #define AXP209_INTERRUPT_PEK_SHORT_PRESS        0x02
 #define AXP209_INTERRUPT_PEK_LONG_PRESS         0x01
+#define AXP209_INTERRUPT_N_OE_PWR_OFF           0x40
+#define AXP209_INTERRUPT_N_OE_PWR_ON            0x80
 
 bool axp209_init(void);
 bool axp209_deinit(void);
-int axp209_read_interrupt_bank_3(void);
+int axp209_read_interrupt_bank_4(void);
 
 #endif  //_GPIO_AXP209_H_

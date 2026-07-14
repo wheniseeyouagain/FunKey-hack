@@ -30,7 +30,6 @@ static const char *new_fname = NULL;
 typedef enum
 {
 	MA_NONE = 1,
-	MA_MAIN_RESUME_GAME,
 	MA_MAIN_SAVE_STATE,
 	MA_MAIN_LOAD_STATE,
 	MA_MAIN_VOLUME,
@@ -960,8 +959,6 @@ static int main_menu_handler(int id, int keys)
 {
 	switch (id)
 	{
-	case MA_MAIN_RESUME_GAME:
-		return 1;
 	case MA_MAIN_SAVE_STATE:
 		return menu_loop_savestate(0);
 	case MA_MAIN_LOAD_STATE:
@@ -986,7 +983,6 @@ static int main_menu_handler(int id, int keys)
 
 static menu_entry e_menu_main[] =
 {
-	mee_handler_id("Resume game",        MA_MAIN_RESUME_GAME, main_menu_handler),
 	mee_handler_id("Save state",         MA_MAIN_SAVE_STATE,  main_menu_handler),
 	mee_handler_id("Load state",         MA_MAIN_LOAD_STATE,  main_menu_handler),
 #ifdef FUNKEY_S

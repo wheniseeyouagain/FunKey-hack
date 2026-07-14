@@ -1259,6 +1259,8 @@ static void draw_savestate_menu(int menu_sel, int is_loading)
 	/* draw all slots */
 	for (i = 0; i < STATE_SLOT_COUNT; i++, y += me_mfont_h)
 	{
+		int color = (i == menu_sel && menu_sel_color >= 0) ? menu_sel_color : menu_text_color;
+
 		if (!(state_slot_flags & (1 << i)))
 			strcpy(time_buf, "free");
 		else {
@@ -1270,9 +1272,9 @@ static void draw_savestate_menu(int menu_sel, int is_loading)
 			}
 		}
 
-		text_out16(x, y, "SLOT %i (%s)", i+1, time_buf);
+		text_out16_color(x, y, color, "SLOT %i (%s)", i+1, time_buf);
 	}
-	text_out16(x, y, "back");
+	text_out16_color(x, y, (STATE_SLOT_COUNT == menu_sel && menu_sel_color >= 0) ? menu_sel_color : menu_text_color, "back");
 
 	menu_draw_end();
 }
@@ -1422,9 +1424,11 @@ static void draw_key_config(const me_bind_action *opts, int opt_cnt, int player_
 	y += 2 * me_mfont_h;
 	menu_draw_selection(x - me_mfont_w * 2, y + sel * me_mfont_h, w + 2 * me_mfont_w);
 
-	for (i = 0; i < opt_cnt; i++, y += me_mfont_h)
-		text_out16(x, y, "%s : %s", opts[i].name,
+	for (i = 0; i < opt_cnt; i++, y += me_mfont_h) {
+		int color = (i == sel && menu_sel_color >= 0) ? menu_sel_color : menu_text_color;
+		text_out16_color(x, y, color, "%s : %s", opts[i].name,
 			action_binds(player_idx, opts[i].mask, dev_id));
+	}
 
 	menu_separation();
 

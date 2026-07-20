@@ -1,4 +1,4 @@
-<layout width="240" height="240" loadFontSize="12" fontSize="12" fontColor="ffffff">
+<layout width="240" height="240" loadFontSize="12" fontColor="FFFFFFF">
 
 
     <sound type="load"      src="sounds/load.wav"/>
@@ -13,24 +13,11 @@
     </reloadableImage>
 
 
-    <!--游戏列表背景(无游戏封面时)-->
-    <reloadableImage mode="systemlayout" type="system_bg" alpha="1" xOrigin="center" yOrigin="center" x="center" y="center" width="stretch" height="stretch" layer="0"/>
-
-
-    <!--游戏列表背景(游戏封面)-->
-    <reloadableImage type="artwork_front" alpha="0" xOrigin="center" yOrigin="center" x="center" y="center" width="stretch" height="stretch" layer="1">
-        <onMenuEnter  menuIndex="1"><set duration=".3"><animate type="alpha" to="1"/></set></onMenuEnter>
-        <onMenuExit  menuIndex="1"><set duration=".3"><animate type="alpha" to="0"/></set></onMenuExit>
-        <onHighlightEnter menuIndex="1"><set duration=".1"><animate type="alpha" to="1"/></set></onHighlightEnter>
-        <onMenuScroll     menuIndex="1"><set duration=".1"><animate type="alpha" to="0"/></set></onMenuScroll>
+    <!--游戏列表背景-->
+    <reloadableImage mode="systemlayout" type="system_bg" alpha="1" xOrigin="center" yOrigin="center" x="center" y="center" width="stretch" height="stretch" layer="0">
+        <onMenuEnter  menuIndex="1"><set duration=".3"><animate type="alpha" to=".5"/></set></onMenuEnter>
+        <onMenuExit  menuIndex="1"><set duration=".3"><animate type="alpha" to="1"/></set></onMenuExit>
     </reloadableImage>
-
-
-    <!--游戏列表背景变暗-->
-    <image src="images/black_1px.png"  alpha="0" xOrigin="center" yOrigin="center" x="center" y="center" width="stretch" height="stretch" layer="2">
-        <onMenuEnter  menuIndex="1"><set duration=".3"><animate type="alpha" to="0.7"/></set></onMenuEnter>
-        <onMenuExit  menuIndex="1"><set duration=".3"><animate type="alpha" to="0"/></set></onMenuExit>
-    </image> 
 
 
     <!--主菜单 模拟器width="192" index 0-->
@@ -51,7 +38,7 @@
         <onMenuEnter      menuIndex="0"><set duration=".3"><animate type="alpha" to="1"/></set></onMenuEnter>
         <onMenuExit       menuIndex="0"><set duration=".3"><animate type="alpha" to="0"/></set></onMenuExit>
         <onMenuScroll     menuIndex="0"><set duration=".1"><animate type="alpha" to="0"/></set></onMenuScroll>
-        <onHighlightEnter menuIndex="0"><set duration=".8"><animate type="alpha" to="1"/></set></onHighlightEnter>
+        <onHighlightEnter menuIndex="0"><set duration=".3"><animate type="alpha" to="1"/></set></onHighlightEnter>
     </reloadableImage>
 
 
@@ -76,7 +63,7 @@
 
     <!-- 游戏列表(index 1) -->
     <menu orientation="vertical" scrollTime=".21" scrollAcceleration=".02" width="stretch" height="220" yOrigin="top" y="14" algorithm="easeincircular">
-        <itemDefaults alpha="1" width="200" height="20" xOrigin="left" x="20" fontColor="aaaaaa" layer="7">
+        <itemDefaults alpha="1" width="200" height="20" xOrigin="left" x="20" fontSize="12" fontColor="aaaaaa" layer="7">
             <onMenuEnter menuIndex="1"><set duration=".3"><animate type="alpha" to="1"/></set></onMenuEnter>
             <onMenuExit menuIndex="1"><set duration=".3"><animate type="alpha" to="0"/></set></onMenuExit>
         </itemDefaults>
@@ -90,8 +77,17 @@
     </menu>
 
 
+    <!--游戏列表背景(游戏封面)-->
+    <reloadableImage type="artwork_front" alpha="0" xOrigin="left" yOrigin="top" x="center" y="center" width="120" height="120" xOffset="-10" yOffset="-34" layer="11">
+        <onMenuEnter  menuIndex="1"><set duration=".3"><animate type="alpha" to="1"/></set></onMenuEnter>
+        <onMenuExit  menuIndex="1"><set duration=".3"><animate type="alpha" to="0"/></set></onMenuExit>
+        <onHighlightEnter menuIndex="1"><set duration=".1"><animate type="alpha" to="1"/></set></onHighlightEnter>
+        <onMenuScroll     menuIndex="1"><set duration=".1"><animate type="alpha" to="0"/></set></onMenuScroll>
+    </reloadableImage>
+    
+
     <!--游戏列表索引-->
-    <reloadableText type="collectionIndexSize" alpha="0" x="20" y="10" xOrigin="left" yOrigin="top" layer="8" >
+    <reloadableText type="collectionIndexSize" alpha="0" x="20" y="10" xOrigin="left" yOrigin="top" fontSize="12" layer="8" >
         <onMenuEnter menuIndex="1"><set duration=".1"><animate type="alpha" to="1" algorithm="easeinquadratic"/></set></onMenuEnter>
         <onMenuExit menuIndex="1"><set duration=".1"><animate type="alpha" to="0" algorithm="easeinquadratic"/></set></onMenuExit>
     </reloadableText>

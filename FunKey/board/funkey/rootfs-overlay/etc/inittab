@@ -34,6 +34,9 @@ null::sysinit:/bin/ln -sf /proc/self/fd/2 /dev/stderr
 # Start an automatic root login on the console
 ::respawn:-/bin/login -f root
 
+# Put a getty on the serial port
+# ttyS0::respawn:/bin/login -f root
+
 # Stuff to do for the 3-finger salute
 #::ctrlaltdel:/sbin/reboot
 

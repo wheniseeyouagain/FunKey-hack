@@ -1,7 +1,8 @@
 #!/bin/sh
 
-# General constants declaration
-THRESHOLD_PERCENT_LOW_BAT=5
+# 低电量提示阈值（%）
+THRESHOLD_PERCENT_LOW_BAT=3
+# 低电量关机阈值（%）
 THRESHOLD_PERCENT_EXTREMELY_LOW_BAT=2
 MAX_LOW_BAT_COUNT=5
 SLEEP_SECS=2

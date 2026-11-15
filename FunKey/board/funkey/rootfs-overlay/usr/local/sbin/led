@@ -1,0 +1,235 @@
+#!/bin/sh
+
+SELF="$(basename ${0})"
+PWM_CHIP="/sys/class/pwm/pwmchip0"
+PWM_CHANNEL="pwm1"
+PWM_PATH="${PWM_CHIP}/${PWM_CHANNEL}"
+PWM_PERIOD=50000
+PID_FILE="/tmp/led_breathing.pid"
+STATE_FILE="/mnt/FunKey/led_state"
+
+DEFAULT_BRIGHTNESS=0
+DEFAULT_MODE=0
+
+usage() {
+    >&2 echo "Usage: ${SELF} get"
+    >&2 echo "       ${SELF} set <0-3>"
+    >&2 echo "       ${SELF} mode get"
+    >&2 echo "       ${SELF} mode set <0-1>"
+    >&2 echo "       ${SELF} init"
+    >&2 echo "       ${SELF} stop"
+    exit 1
+}
+
+init_pwm() {
+    if [ ! -d "${PWM_PATH}" ]; then
+        echo 1 > "${PWM_CHIP}/export" 2>/dev/null
+        sleep 0.1
+    fi
+    if [ -d "${PWM_PATH}" ]; then
+        # 确保极性为 normal：占空比=高电平时间
+        if [ -f "${PWM_PATH}/polarity" ]; then
+            echo normal > "${PWM_PATH}/polarity" 2>/dev/null
+        fi
+        echo ${PWM_PERIOD} > "${PWM_PATH}/period" 2>/dev/null
+    fi
+}
+
+read_state_file() {
+    if [ -f "${STATE_FILE}" ]; then
+        local line=$(head -n1 "${STATE_FILE}" 2>/dev/null)
+        echo "${line}"
+    fi
+}
+
+write_state_file() {
+    local brightness=${1}
+    local mode=${2}
+    mkdir -p "$(dirname ${STATE_FILE})" 2>/dev/null
+    echo "${brightness} ${mode}" > "${STATE_FILE}" 2>/dev/null
+}
+
+get_brightness() {
+    local brightness=""
+    local state=$(read_state_file)
+    if [ -n "${state}" ]; then
+        brightness=${state%% *}
+    fi
+    if ! [ "${brightness}" -ge 0 ] 2>/dev/null; then
+        brightness=$(fw_printenv -n led_brightness 2>/dev/null)
+        if ! [ "${brightness}" -ge 0 ] 2>/dev/null; then
+            brightness=${DEFAULT_BRIGHTNESS}
+        fi
+    fi
+    echo ${brightness}
+}
+
+get_duty() {
+    case ${1} in
+        0) echo 0;;
+        1) echo $((PWM_PERIOD * 33 / 100));;
+        2) echo $((PWM_PERIOD * 66 / 100));;
+        3) echo ${PWM_PERIOD};;
+    esac
+}
+
+set_brightness() {
+    local level=${1}
+    local duty=$(get_duty ${level})
+
+    init_pwm
+    if [ -d "${PWM_PATH}" ]; then
+        if [ ${level} -eq 0 ]; then
+            # OFF：先写 duty=0，再关闭 PWM（normal 极性下 inactive=低电平）
+            echo 0 > "${PWM_PATH}/duty_cycle" 2>/dev/null
+            echo 0 > "${PWM_PATH}/enable" 2>/dev/null
+        else
+            echo 1 > "${PWM_PATH}/enable" 2>/dev/null
+            echo ${duty} > "${PWM_PATH}/duty_cycle" 2>/dev/null
+        fi
+    fi
+}
+
+get_mode() {
+    local mode=""
+    local state=$(read_state_file)
+    if [ -n "${state}" ]; then
+        mode=${state##* }
+    fi
+    if ! [ "${mode}" -ge 0 ] 2>/dev/null; then
+        mode=$(fw_printenv -n led_mode 2>/dev/null)
+        if ! [ "${mode}" -ge 0 ] 2>/dev/null; then
+            mode=${DEFAULT_MODE}
+        fi
+    fi
+    echo ${mode}
+}
+
+save_state() {
+    local brightness=${1}
+    local mode=${2}
+    write_state_file ${brightness} ${mode}
+    fw_setenv led_brightness ${brightness} 2>/dev/null
+    fw_setenv led_mode ${mode} 2>/dev/null
+    sync
+}
+
+stop_breathing() {
+    if [ -f "${PID_FILE}" ]; then
+        local pid=$(cat ${PID_FILE} 2>/dev/null)
+        if [ -n "${pid}" ]; then
+            kill ${pid} 2>/dev/null
+        fi
+        rm -f ${PID_FILE}
+    fi
+}
+
+start_breathing() {
+    stop_breathing
+    local brightness=$(get_brightness)
+    if [ ${brightness} -eq 0 ]; then
+        set_brightness 0
+        return
+    fi
+    local max_duty=$(get_duty ${brightness})
+    led_breathing ${max_duty} &
+}
+
+set_mode() {
+    local mode=${1}
+
+    stop_breathing
+    local brightness=$(get_brightness)
+    save_state ${brightness} ${mode}
+
+    if [ ${brightness} -eq 0 ]; then
+        set_brightness 0
+    elif [ ${mode} -eq 0 ]; then
+        set_brightness ${brightness}
+    else
+        start_breathing
+    fi
+}
+
+led_init() {
+    init_pwm
+
+    local brightness=""
+    local mode=""
+
+    local state=$(read_state_file)
+    if [ -n "${state}" ]; then
+        brightness=${state%% *}
+        mode=${state##* }
+    fi
+
+    if ! [ "${brightness}" -ge 0 ] 2>/dev/null; then
+        brightness=$(fw_printenv -n led_brightness 2>/dev/null)
+        if ! [ "${brightness}" -ge 0 ] 2>/dev/null; then
+            brightness=${DEFAULT_BRIGHTNESS}
+        fi
+    fi
+
+    if ! [ "${mode}" -ge 0 ] 2>/dev/null; then
+        mode=$(fw_printenv -n led_mode 2>/dev/null)
+        if ! [ "${mode}" -ge 0 ] 2>/dev/null; then
+            mode=${DEFAULT_MODE}
+        fi
+    fi
+
+    write_state_file ${brightness} ${mode}
+    fw_setenv led_brightness ${brightness} 2>/dev/null
+    fw_setenv led_mode ${mode} 2>/dev/null
+
+    if [ ${mode} -eq 1 ]; then
+        start_breathing
+    else
+        set_brightness ${brightness}
+    fi
+}
+
+case "${1}" in
+    get)
+        get_brightness
+        ;;
+    set)
+        if [ ${#} -ne 2 ]; then usage; fi
+        brightness=${2}
+        mode=$(get_mode)
+        save_state ${brightness} ${mode}
+        stop_breathing
+        if [ ${brightness} -eq 0 ]; then
+            set_brightness 0
+        elif [ ${mode} -eq 0 ]; then
+            set_brightness ${brightness}
+        else
+            start_breathing
+        fi
+        get_brightness
+        ;;
+    mode)
+        case "${2}" in
+            get)
+                get_mode
+                ;;
+            set)
+                if [ ${#} -ne 3 ]; then usage; fi
+                set_mode ${3}
+                get_mode
+                ;;
+            *)
+                usage
+                ;;
+        esac
+        ;;
+    init)
+        led_init
+        ;;
+    stop)
+        stop_breathing
+        set_brightness 0
+        ;;
+    *)
+        usage
+        ;;
+esac

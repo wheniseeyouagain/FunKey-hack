@@ -161,6 +161,11 @@
 		function = "gpio_in";
 		bias-pull-up;
 	};
+
+	pwm1_pins: pwm1 {
+		pins = "PB5";
+		function = "pwm1";
+	};
 };
 
 &codec {
@@ -343,7 +348,7 @@
 
 &pwm {
         pinctrl-names = "default";
-        pinctrl-0 = <&pwm0_pins>;
+        pinctrl-0 = <&pwm0_pins>, <&pwm1_pins>;
         status = "okay";
 };
 

@@ -80,6 +80,8 @@ static SDL_Color disabled_color = {102, 102, 102};
 
 int MenuMode::volume_percentage = 0;
 int MenuMode::brightness_percentage = 0;
+int MenuMode::led_brightness = 0;
+int MenuMode::led_mode = 0;
 
 #undef X
 #define X(a, b) b,
@@ -319,6 +321,10 @@ void MenuMode::init_menu_zones(){
 	add_menu_zone(MENU_TYPE_VOLUME);
 	/// Init Brightness Menu
 	add_menu_zone(MENU_TYPE_BRIGHTNESS);
+	/// Init LED Brightness Menu
+	add_menu_zone(MENU_TYPE_LED_BRIGHTNESS);
+	/// Init LED Mode Menu
+	add_menu_zone(MENU_TYPE_LED_MODE);
 	/// Init Save Menu
 	//add_menu_zone(MENU_TYPE_SAVE);
 	/// Init Load Menu
@@ -386,6 +392,42 @@ void MenuMode::init_menu_system_values(){
 	usb_data_connected = Utils::executeRawPath(SHELL_CMD_SHARE_IS_USB_DATA_CONNECTED);
 	usb_sharing = Utils::executeRawPath(SHELL_CMD_SHARE_IS_SHARING);
 
+	/// ------- Get LED brightness -------
+	fp = popen(SHELL_CMD_LED_GET, "r");
+	if (fp == NULL) {
+		MENU_ERROR_PRINTF("Failed to run command %s\n", SHELL_CMD_LED_GET );
+		led_brightness = 0;
+	}
+	else{
+		res[0] = '\0';
+		fgets(res, sizeof(res)-1, fp);
+		pclose(fp);
+		if(res[0] < '0' || res[0] > '9'){
+			led_brightness = 0;
+		}
+		else{
+			led_brightness = atoi(res);
+		}
+	}
+
+	/// ------- Get LED mode -------
+	fp = popen(SHELL_CMD_LED_MODE_GET, "r");
+	if (fp == NULL) {
+		MENU_ERROR_PRINTF("Failed to run command %s\n", SHELL_CMD_LED_MODE_GET );
+		led_mode = 0;
+	}
+	else{
+		res[0] = '\0';
+		fgets(res, sizeof(res)-1, fp);
+		pclose(fp);
+		if(res[0] < '0' || res[0] > '9'){
+			led_mode = 0;
+		}
+		else{
+			led_mode = atoi(res);
+		}
+	}
+
 	/** Sanity check if usb not connected */
 	if(!usb_data_connected){
 		usb_sharing = 0;
@@ -431,6 +473,19 @@ void MenuMode::draw_menu_item(SDL_Surface *surface, int idx, int y, bool selecte
 		break;
 	case MENU_TYPE_BRIGHTNESS:
 		sprintf(text_tmp, "BRIGHTNESS     %d%%", brightness_percentage);
+		break;
+
+	case MENU_TYPE_LED_BRIGHTNESS:
+		{
+			const char *led_names[] = {"OFF", "LOW", "MED", "HIGH"};
+			sprintf(text_tmp, "LED Brightness  %s", led_names[led_brightness]);
+		}
+		break;
+	case MENU_TYPE_LED_MODE:
+		{
+			const char *mode_names[] = {"CONSTANT", "BREATHING"};
+			sprintf(text_tmp, "LED Mode        %s", mode_names[led_mode]);
+		}
 		break;
 
 
@@ -623,6 +678,20 @@ int MenuMode::launch( )
 						system(shell_cmd);
 						screen_refresh = 1;
 					}
+					else if(idx_menus[menuItem] == MENU_TYPE_LED_BRIGHTNESS){
+						MENU_DEBUG_PRINTF("LED Brightness DOWN\n");
+						led_brightness = (led_brightness > 0)?(led_brightness-1):3;
+						sprintf(shell_cmd, "%s %d", SHELL_CMD_LED_SET, led_brightness);
+						system(shell_cmd);
+						screen_refresh = 1;
+					}
+					else if(idx_menus[menuItem] == MENU_TYPE_LED_MODE){
+						MENU_DEBUG_PRINTF("LED Mode DOWN\n");
+						led_mode = (led_mode > 0)?(led_mode-1):1;
+						sprintf(shell_cmd, "%s %d", SHELL_CMD_LED_MODE_SET, led_mode);
+						system(shell_cmd);
+						screen_refresh = 1;
+					}
 
 					else if(idx_menus[menuItem] == MENU_TYPE_THEME){
 						MENU_DEBUG_PRINTF("Theme previous\n");
@@ -646,6 +715,20 @@ int MenuMode::launch( )
 						brightness_percentage = (brightness_percentage > 100 - STEP_CHANGE_BRIGHTNESS)?
 								100:(brightness_percentage+STEP_CHANGE_BRIGHTNESS);
 						sprintf(shell_cmd, "%s %d", SHELL_CMD_BRIGHTNESS_SET, brightness_percentage);
+						system(shell_cmd);
+						screen_refresh = 1;
+					}
+					else if(idx_menus[menuItem] == MENU_TYPE_LED_BRIGHTNESS){
+						MENU_DEBUG_PRINTF("LED Brightness UP\n");
+						led_brightness = (led_brightness < 3)?(led_brightness+1):0;
+						sprintf(shell_cmd, "%s %d", SHELL_CMD_LED_SET, led_brightness);
+						system(shell_cmd);
+						screen_refresh = 1;
+					}
+					else if(idx_menus[menuItem] == MENU_TYPE_LED_MODE){
+						MENU_DEBUG_PRINTF("LED Mode UP\n");
+						led_mode = (led_mode < 1)?(led_mode+1):0;
+						sprintf(shell_cmd, "%s %d", SHELL_CMD_LED_MODE_SET, led_mode);
 						system(shell_cmd);
 						screen_refresh = 1;
 					}

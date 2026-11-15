@@ -8,6 +8,8 @@
 typedef enum{
     MENU_TYPE_VOLUME,
     MENU_TYPE_BRIGHTNESS,
+    MENU_TYPE_LED_BRIGHTNESS,
+    MENU_TYPE_LED_MODE,
     MENU_TYPE_SAVE,
     MENU_TYPE_LOAD,
     MENU_TYPE_ASPECT_RATIO,
@@ -58,6 +60,10 @@ typedef enum {ASPECT_RATIOS} ENUM_ASPECT_RATIOS_TYPES;
 #define SHELL_CMD_SHARE_START                   "share start"
 #define SHELL_CMD_SHARE_STOP                    "share stop"
 #define SHELL_CMD_SHARE_IS_SHARING              "share is_sharing"
+#define SHELL_CMD_LED_GET                       "led get"
+#define SHELL_CMD_LED_SET                       "led set"
+#define SHELL_CMD_LED_MODE_GET                  "led mode get"
+#define SHELL_CMD_LED_MODE_SET                  "led mode set"
 #define SHELL_CMD_POWERDOWN                     "powerdown"
 #define SHELL_CMD_POWERDOWN_HANDLE              "powerdown handle"
 
@@ -133,6 +139,8 @@ private:
     static SDL_Color highlight_color;
     static int volume_percentage;
     static int brightness_percentage;
+    static int led_brightness;
+    static int led_mode;
 
     static const char *aspect_ratio_name[];
     static int aspect_ratio;

@@ -1,0 +1,42 @@
+#!/bin/sh
+
+MAX_DUTY=${1:-50000}
+PWM_PATH="/sys/class/pwm/pwmchip0/pwm1"
+PID_FILE="/tmp/led_breathing.pid"
+STEP_US=60000
+NUM_STEPS=20
+
+echo $$ > ${PID_FILE}
+
+if [ ${MAX_DUTY} -le 0 ]; then
+    rm -f ${PID_FILE}
+    exit 0
+fi
+
+STEP=$((MAX_DUTY / NUM_STEPS))
+[ ${STEP} -lt 1 ] && STEP=1
+
+while true; do
+    # 安全网：PID 文件被 stop_breathing 删除则自行退出
+    if [ ! -f "${PID_FILE}" ] || [ "$(cat ${PID_FILE} 2>/dev/null)" != "$$" ]; then
+        break
+    fi
+
+    duty=0
+    while [ ${duty} -le ${MAX_DUTY} ]; do
+        echo 1 > "${PWM_PATH}/enable" 2>/dev/null
+        echo ${duty} > "${PWM_PATH}/duty_cycle" 2>/dev/null
+        usleep ${STEP_US}
+        duty=$((duty + STEP))
+    done
+
+    duty=${MAX_DUTY}
+    while [ ${duty} -ge 0 ]; do
+        echo 1 > "${PWM_PATH}/enable" 2>/dev/null
+        echo ${duty} > "${PWM_PATH}/duty_cycle" 2>/dev/null
+        usleep ${STEP_US}
+        duty=$((duty - STEP))
+    done
+done
+
+rm -f ${PID_FILE}
